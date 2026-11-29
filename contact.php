@@ -33,7 +33,7 @@ require __DIR__ . '/includes/header.php'; require __DIR__ . '/includes/page-hero
 ?>
 <main id="main-content"><section class="section"><div class="container contact-grid"><div>
   <span class="eyebrow">Contact details</span><h2 style="font-size:37px;line-height:1.15;letter-spacing:-.05em;margin:14px 0 22px">Connect with OCG.</h2><p style="color:var(--muted);margin:0 0 24px">Send your enquiry and include enough detail for the relevant team to respond appropriately.</p>
-  <div class="contact-card"><div class="contact-icon" aria-hidden="true">✉</div><div><h3>Email</h3><a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></div></div>
+  <div class="contact-card"><div class="contact-icon" aria-hidden="true">✉</div><div><h3>Email</h3><a href="mailto:OCG2021@gmail.com">OCG2021@gmail.com</a></div></div>
   <div class="contact-card"><div class="contact-icon" aria-hidden="true">☎</div><div><h3>Telephone</h3><a href="tel:+251994344127">+251 99 434 4127</a></div></div>
   <div class="contact-card"><div class="contact-icon" aria-hidden="true">⌖</div><div><h3>Head office</h3><p><?= e(SITE_ADDRESS) ?></p><a href="https://maps.app.goo.gl/nZRbu5GKEneBQrzK7" target="_blank" rel="noopener">Open official map ↗</a></div></div>
   <div class="contact-card"><div class="contact-icon" aria-hidden="true">🌐</div><div><h3>Website</h3><p>www.ocg.et</p><a href="partner.php">Open partnership form →</a></div></div>

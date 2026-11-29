@@ -6,6 +6,7 @@ import { rateLimit } from "express-rate-limit";
 import { env } from "./config/env.js";
 import { ApiError, errorResponse } from "./utils/errors.js";
 import { asyncHandler } from "./utils/http.js";
+import { publicCache, clearPublicCache } from "./middleware/public-cache.js";
 import { authRoutes } from "./routes/auth.routes.js";
 import { publicProjectRoutes, adminProjectRoutes } from "./routes/project.routes.js";
 import { publicAnnouncementRoutes, adminAnnouncementRoutes } from "./routes/announcement.routes.js";
@@ -52,6 +53,7 @@ const apiLimiter = rateLimit({
 app.use("/api/v1", apiLimiter);
 
 app.get("/api/v1/health", (_request, response) => {
+  response.setHeader("Cache-Control", "no-store");
   response.json({
     status: "ok",
     service: "ocg-cms-api",
@@ -60,17 +62,24 @@ app.get("/api/v1/health", (_request, response) => {
   });
 });
 
+const publicReadCache = publicCache(60);
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/projects", publicProjectRoutes);
-app.use("/api/v1/announcements", publicAnnouncementRoutes);
-app.use("/api/v1/news", publicNewsRoutes);
-app.use("/api/v1/events", publicEventRoutes);
-app.use("/api/v1/media", publicMediaRoutes);
-app.use("/api/v1/settings", asyncHandler(publicSettings));
-app.get("/api/v1/stats", asyncHandler(publicStats));
-app.get("/api/v1/page-sections", asyncHandler(listPageSections));
+app.use("/api/v1/projects", publicReadCache, publicProjectRoutes);
+app.use("/api/v1/announcements", publicReadCache, publicAnnouncementRoutes);
+app.use("/api/v1/news", publicReadCache, publicNewsRoutes);
+app.use("/api/v1/events", publicReadCache, publicEventRoutes);
+app.use("/api/v1/media", publicReadCache, publicMediaRoutes);
+app.get("/api/v1/settings", publicReadCache, asyncHandler(publicSettings));
+app.get("/api/v1/stats", publicReadCache, asyncHandler(publicStats));
+app.get("/api/v1/page-sections", publicReadCache, asyncHandler(listPageSections));
 app.use("/api/v1", publicSubmissionRoutes);
 
+app.use("/api/v1/admin", (req, res, next) => {
+  if (["POST","PUT","PATCH","DELETE"].includes(req.method)) {
+    res.on("finish", () => { if (res.statusCode >= 200 && res.statusCode < 400) clearPublicCache(); });
+  }
+  next();
+});
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/admin/projects", adminProjectRoutes);
 app.use("/api/v1/admin/announcements", adminAnnouncementRoutes);

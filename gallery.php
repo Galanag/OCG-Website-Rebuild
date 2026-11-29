@@ -1,3 +1,1 @@
-<?php
-header('Location: photo.php', true, 302);
-exit;
+<?php header('Location: photo.php', true, 301); exit; ?>

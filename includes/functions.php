@@ -25,6 +25,10 @@ function base_url(): string {
     return $scheme . '://' . $host . $scriptDirectory;
 }
 
+function asset_url(string $path): string {
+    return rtrim(base_url(), '/') . '/assets/' . ltrim($path, '/');
+}
+
 function storage_path(string $path = ''): string {
     return dirname(__DIR__) . '/storage/' . ltrim($path, '/');
 }
@@ -82,8 +86,12 @@ function nav_is_active(array $files): bool {
     return in_array(current_file(), $files, true);
 }
 function image_url(string $path): string {
-    // Use the source host that actually serves the public legacy media URL.
     $path = ltrim($path, '/');
+    // Prefer local downloaded asset when available to avoid external TLS/availability issues.
+    $local = dirname(__DIR__) . '/assets/img/legacy/' . str_replace(['/', '\\'], '-', $path);
+    if (is_file($local)) {
+        return rtrim(base_url(), '/') . '/assets/img/legacy/' . rawurlencode(basename($local));
+    }
     $legacyHostFiles = [
         'Walabu-Kegna.jpg',
         'photo_2025-12-17_14-55-02-1024x768.webp',

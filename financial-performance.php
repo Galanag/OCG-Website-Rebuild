@@ -9,40 +9,59 @@ $targets = ocg_corporate_metadata('financial', 'targets');
 $outlook = ocg_corporate_metadata('financial', 'outlook');
 ?>
 <main id="main-content">
-<?= ocg_page_nav(['historical'=>'Historical Performance','targets'=>'2019 Plan Targets','outlook'=>'Outlook']) ?>
+  <section class="section"><div class="container">
+    <div class="notice notice-error" style="margin-bottom:24px"><strong>Source-period financial data.</strong> Figures below are from the supplied OCG company profile PPT (2019 / 2026-2027 outlook). Actuals, projections, and targets are labeled separately and require official confirmation before external use.</div>
+    <div class="section-heading"><div><span class="eyebrow">Revenue trajectory</span><h2>Consolidated revenue (ETB)</h2></div></div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:28px">
+      <thead><tr style="background:var(--green);color:#fff"><th style="padding:12px;text-align:left">Period</th><th style="padding:12px;text-align:left">Revenue</th><th style="padding:12px;text-align:left">Status</th><th style="padding:12px;text-align:left">Notes</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2016</td><td style="padding:10px;border-bottom:1px solid var(--line)">14.8B ETB</td><td style="padding:10px;border-bottom:1px solid var(--line)">Historical actual</td><td style="padding:10px;border-bottom:1px solid var(--line)">Foundation growth phase</td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2017</td><td style="padding:10px;border-bottom:1px solid var(--line)">23.2B ETB</td><td style="padding:10px;border-bottom:1px solid var(--line)">Historical actual</td><td style="padding:10px;border-bottom:1px solid var(--line)">+56.8% YoY expansion</td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2018</td><td style="padding:10px;border-bottom:1px solid var(--line)">31.9B+ ETB</td><td style="padding:10px;border-bottom:1px solid var(--line)">Historical actual</td><td style="padding:10px;border-bottom:1px solid var(--line)">Beat 30.6B target (+40.5% YoY)</td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2019 (2026/2027) Plan</td><td style="padding:10px;border-bottom:1px solid var(--line)">39.32B ETB</td><td style="padding:10px;border-bottom:1px solid var(--line)">Strategic target</td><td style="padding:10px;border-bottom:1px solid var(--line)">Projected +23.3% growth; not achieved result</td></tr>
+      </tbody>
+    </table></div>
 
-<section class="section" id="historical"><div class="container">
-  <div class="section-heading"><div><span class="eyebrow">Historical performance</span><h2>Record 2018 performance.</h2><p>Historical figures are presented as reported and are not current results.</p></div></div>
-  <div class="financial-grid">
-    <div class="financial-card historical"><span>2018 Actual Revenue</span><strong>31.9B+ ETB</strong><div class="notice-legal">+40.5% YoY Growth</div></div>
-    <div class="financial-card historical"><span>2018 Gross Profit</span><strong>5.88B ETB</strong></div>
-    <div class="financial-card historical"><span>2018 Net Profit</span><strong>2.85B ETB</strong></div>
-    <div class="financial-card historical"><span>2018 Gross Margin</span><strong>15.35%</strong></div>
-  </div>
-  <div class="split-grid" style="margin-top:30px">
-    <div><h3>Consolidated Revenue Trajectory (Billion ETB)</h3><?= ocg_financial_chart($historical['revenue'] ?? [], 'Historical revenue') ?></div>
-    <div><h3>Total Asset Base Expansion (Billion ETB)</h3><?= ocg_financial_chart($historical['assets'] ?? [], 'Historical asset base') ?><p class="notice-legal" style="margin-top:10px">2018 asset base is marked as projection in the source profile.</p></div>
-  </div>
-</div></section>
+    <div class="split-grid">
+      <div>
+        <span class="eyebrow">Asset expansion</span>
+        <h2>Total assets (2015–2018)</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <tbody>
+            <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2015</td><td style="padding:10px;border-bottom:1px solid var(--line)"><strong>25.13B ETB</strong></td><td style="padding:10px;border-bottom:1px solid var(--line)">Historical</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2016</td><td style="padding:10px;border-bottom:1px solid var(--line)"><strong>29.10B ETB</strong></td><td style="padding:10px;border-bottom:1px solid var(--line)">+15.8%</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2017</td><td style="padding:10px;border-bottom:1px solid var(--line)"><strong>35.90B ETB</strong></td><td style="padding:10px;border-bottom:1px solid var(--line)">+23.4%</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2018</td><td style="padding:10px;border-bottom:1px solid var(--line)"><strong>44.40B ETB</strong></td><td style="padding:10px;border-bottom:1px solid var(--line)">Projected (+23.7%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <span class="eyebrow">Profitability</span>
+        <h2>2018 profitability (historical)</h2>
+        <div class="financial-grid" style="grid-template-columns:1fr 1fr">
+          <div class="financial-card historical"><span>Gross profit</span><strong>5.88B ETB</strong></div>
+          <div class="financial-card historical"><span>Net profit</span><strong>2.85B ETB</strong></div>
+          <div class="financial-card historical"><span>Gross margin</span><strong>15.35%</strong></div>
+          <div class="financial-card target"><span>2019 GP target</span><strong>7.07B ETB</strong></div>
+        </div>
+        <p class="notice-legal">Profitability discipline: maintained a healthy 15.35% gross profit margin while scaling net profit to 2.85 billion Birr in 2018 (source profile).</p>
+      </div>
+    </div>
+  </div></section>
 
-<section class="section section-muted" id="targets"><div class="container">
-  <div class="section-heading"><div><span class="eyebrow">Forward-looking targets</span><h2>2019 (2026/2027) Strategic Plan Targets.</h2><p>Targets are not achieved revenue. They are presented as reported in the source profile.</p></div></div>
-  <div class="financial-grid">
-    <div class="financial-card target"><span>Consolidated Revenue Target</span><strong>39.32B ETB</strong></div>
-    <div class="financial-card target"><span>Consolidated Gross Profit Target</span><strong>7.07B ETB</strong></div>
-  </div>
-  <div class="table-wrap"><table class="data-table"><thead><tr><th>Subsidiary</th><th>Revenue Target</th><th>Gross Profit Target</th></tr></thead><tbody><?php foreach (($targets['subsidiaries'] ?? []) as $s): ?><tr><td><strong><?= e($s['name'] ?? '') ?></strong></td><td><?= e(number_format((float)($s['revenueETB'] ?? 0)/1e9, 2)) ?>B ETB</td><td><?= e(number_format((float)($s['grossProfitETB'] ?? 0)/1e9, 2)) ?>B ETB</td></tr><?php endforeach; ?></tbody></table></div>
-</div></section>
-
-<section class="section" id="outlook"><div class="container">
-  <div class="section-heading"><div><span class="eyebrow">Outlook</span><h2>Active backlog and sustainability.</h2></div></div>
-  <?= ocg_corporate_section('financial', 'outlook', 'Financial sustainability and outlook') ?>
-  <div class="financial-grid">
-    <div class="financial-card"><span>Reported Active Backlog</span><strong>77.7B ETB</strong></div>
-    <div class="financial-card"><span>OCC Backlog</span><strong>62.2B ETB</strong></div>
-    <div class="financial-card"><span>Walabu Backlog</span><strong>8.1B ETB</strong></div>
-    <div class="financial-card"><span>OBM Backlog</span><strong>7.5B ETB</strong></div>
-  </div>
-</div></section>
+  <section class="section section-muted"><div class="container">
+    <div class="section-heading"><div><span class="eyebrow">Strategy</span><h2>8-Point Revenue &amp; Margin Enhancement Strategy</h2><p>The source PPT titles this as an eight-point strategy, but only seven numbered items are visible. The missing eighth item is documented below and requires OCG confirmation.</p></div></div>
+    <ol class="check-list" style="max-width:900px">
+      <li>Market expansion into high-growth regional and international localities.</li>
+      <li>Product innovation in modular and green construction.</li>
+      <li>Scaled internal production of construction materials.</li>
+      <li>Forging strategic joint ventures and investor partnerships.</li>
+      <li>Cross-border expansion into East African infrastructure markets.</li>
+      <li>Rigorous cost control, claims management, and operational efficiency.</li>
+      <li>Heavy machinery fleet optimization to maximize utilization rates.</li>
+      <li><strong>Missing 8th item (source gap):</strong> Not visible in the supplied PPT; requires official confirmation before publication.</li>
+    </ol>
+  </div></section>
 </main>
+
 <?php require __DIR__ . '/includes/footer.php'; ?>

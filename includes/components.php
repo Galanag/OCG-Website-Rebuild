@@ -25,16 +25,21 @@ function ocg_progress_bar(float|int $progress): string {
 }
 
 function ocg_project_card(array $project): string {
-    $slug = $project['slug'] ?? '';
-    $title = $project['title'] ?? 'Project';
-    $status = $project['status'] ?? 'PROPOSED';
+    $slug = (string)($project['slug'] ?? '');
+    $title = (string)($project['title'] ?? 'Project');
+    $status = (string)($project['status'] ?? 'PROPOSED');
     $image = ocg_project_image($project);
-    $progress = (int) ($project['progress'] ?? 0);
+    $progress = max(0, min(100, (int)($project['progress'] ?? 0)));
+    $href = 'project-detail.php?slug=' . rawurlencode($slug);
     return '<article class="project-card">'
-        . '<div class="project-card-image"><img src="' . e($image) . '" alt="' . e($title) . '" loading="lazy"><span class="' . ocg_status_class($status) . '">' . e(ocg_status_label($status)) . '</span></div>'
-        . '<div class="project-card-body"><span>' . e($project['category'] ?? 'Project') . '</span><h3>' . e($title) . '</h3>'
+        . '<a class="project-card-image" href="' . e($href) . '" aria-label="View project: ' . e($title) . '">'
+        . '<img src="' . e($image) . '" alt="' . e($title) . '" loading="lazy" width="1200" height="750">'
+        . '<span class="' . ocg_status_class($status) . '">' . e(ocg_status_label($status)) . '</span>'
+        . '</a>'
+        . '<div class="project-card-body"><span>' . e($project['category'] ?? 'Project') . '</span><h3><a href="' . e($href) . '">' . e($title) . '</a></h3>'
         . '<p>' . e(ocg_excerpt($project['shortDescription'] ?? $project['description'] ?? '', 145)) . '</p>'
-        . '<div class="project-card-footer"><span><strong>' . e($project['location'] ?? 'Ethiopia') . '</strong><small>Updated ' . e(ocg_format_date($project['updatedAt'] ?? $project['publishedAt'] ?? null)) . '</small></span><a class="text-link" href="project-detail.php?slug=' . e(rawurlencode($slug)) . '">View <span aria-hidden="true">↗</span></a></div>'
+        . ocg_progress_bar($progress)
+        . '<div class="project-card-footer"><span><strong>' . e($project['location'] ?? 'Ethiopia') . '</strong><small>Updated ' . e(ocg_format_date($project['updatedAt'] ?? $project['publishedAt'] ?? null)) . '</small></span><a class="text-link" href="' . e($href) . '">View details <span aria-hidden="true">↗</span></a></div>'
         . '</div></article>';
 }
 
@@ -47,6 +52,70 @@ function ocg_page_nav(array $items): string {
         $links .= '<a class="page-nav-link" href="#' . e($id) . '" data-section-link="' . e($id) . '">' . e($label) . '</a>';
     }
     return '<nav class="page-section-nav" aria-label="On this page"><span class="page-nav-label">On this page</span>' . $links . '</nav>';
+}
+
+function ocg_profile_initials(string $name): string {
+    $parts = preg_split('/\s+/u', trim($name)) ?: [];
+    $parts = array_values(array_filter($parts, static fn($p) => $p !== '' && !in_array(mb_strtolower($p), ['dr.','dr','eng.','eng','res.','res','amb.','amb','com.','com','mr.','mr','ms.','ms','miss.'], true)));
+    $initials = '';
+    foreach (array_slice($parts, 0, 2) as $part) {
+        $initials .= mb_strtoupper(mb_substr($part, 0, 1));
+    }
+    return $initials !== '' ? $initials : 'OCG';
+}
+
+function ocg_leadership_portrait(array $person, string $class = ''): string {
+    $name = (string)($person['name'] ?? 'OCG Leader');
+    $role = (string)($person['role'] ?? '');
+    $portrait = trim((string)($person['portrait'] ?? ''));
+    $initials = ocg_profile_initials($name);
+    $alt = $portrait !== '' ? $name . ' portrait' : $name . ' photo pending confirmation';
+    $note = (string)($person['portrait_note'] ?? '');
+    $img = $portrait !== ''
+        ? '<img src="' . e(base_url() . '/' . ltrim($portrait, '/')) . '" alt="' . e($alt) . '" loading="lazy" width="640" height="800">'
+        : '<div class="leader-avatar-fallback" aria-hidden="true"><span>' . e($initials) . '</span></div><span class="sr-only">' . e($alt) . '</span>';
+    $badge = $portrait === '' ? '<span class="leader-photo-badge">Photo pending confirmation</span>' : '';
+    return '<div class="leader-photo ' . e($class) . '" data-portrait-note="' . e($note) . '">' . $img . $badge . '</div>';
+}
+
+function ocg_leadership_card(array $person, string $group, bool $featured = false): string {
+    $id = (string)($person['id'] ?? '');
+    $name = (string)($person['name'] ?? '');
+    $role = (string)($person['role'] ?? '');
+    $bio = (string)($person['bio'] ?? '');
+    $verification = (string)($person['verification'] ?? '');
+    $featuredClass = $featured ? ' is-featured' : '';
+    return '<article class="leader-profile-card' . $featuredClass . '" data-leader-card data-leader-id="' . e($id) . '" data-group="' . e($group) . '">'
+        . '<div class="leader-card-inner">'
+        . ocg_leadership_portrait($person, $featured ? 'leader-photo-featured' : '')
+        . '<div class="leader-card-body">'
+        . '<p class="leader-card-group">' . e($group) . '</p>'
+        . '<h3 class="leader-card-name">' . e($name) . '</h3>'
+        . '<p class="leader-card-role">' . e($role) . '</p>'
+        . ($bio !== '' ? '<p class="leader-card-bio">' . e(ocg_excerpt($bio, 140)) . '</p>' : '')
+        . '<div class="leader-card-actions">'
+        . '<button type="button" class="btn btn-outline btn-small leader-profile-btn" data-leader-open="' . e($id) . '">View profile</button>'
+        . ($verification !== '' ? '<span class="leader-verify-chip">Confirmation required</span>' : '')
+        . '</div>'
+        . '</div></div></article>';
+}
+
+function ocg_board_card(array $person): string {
+    $id = (string)($person['id'] ?? '');
+    $name = (string)($person['name'] ?? '');
+    $role = (string)($person['role'] ?? '');
+    $bio = (string)($person['bio'] ?? '');
+    $type = (string)($person['type'] ?? 'member');
+    return '<article class="board-profile-card board-profile-card-' . e($type) . '" data-leader-card data-leader-id="' . e($id) . '" data-group="Board of Directors">'
+        . '<div class="leader-card-inner">'
+        . ocg_leadership_portrait($person)
+        . '<div class="leader-card-body">'
+        . '<p class="leader-card-group">Board of Directors</p>'
+        . '<h3 class="leader-card-name">' . e($name) . '</h3>'
+        . '<p class="leader-card-role">' . e($role) . '</p>'
+        . ($bio !== '' ? '<p class="leader-card-bio">' . e(ocg_excerpt($bio, 120)) . '</p>' : '')
+        . '<div class="leader-card-actions"><button type="button" class="btn btn-outline btn-small leader-profile-btn" data-leader-open="' . e($id) . '">View profile</button></div>'
+        . '</div></div></article>';
 }
 
 function ocg_status_labels(): array {

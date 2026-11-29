@@ -12,7 +12,7 @@ $apiUrl = getenv('OCG_API_URL') ?: '';
   <meta name="theme-color" content="#123b2b">
   <meta name="robots" content="noindex,nofollow">
   <title>OCG Administration</title>
-  <link rel="icon" href="../assets/img/ocg-logo.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/ocg-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/css/admin.css">
   <script>window.OCG_API_URL = <?= json_encode($apiUrl, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
   <script src="assets/js/admin.js" defer></script>

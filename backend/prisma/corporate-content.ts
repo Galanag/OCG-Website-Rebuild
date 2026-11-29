@@ -52,11 +52,22 @@ const sections: Section[] = [
     content: "<p>To drive regional prosperity and compete effectively in international markets by delivering affordable, accessible, green, and value-driven infrastructure solutions across construction, real estate, tourism, and hospitality.</p>",
     metadata: { source: "OCG Profile Nw.pdf" },
   },
-  {
-    pageKey: "about", sectionKey: "values", title: "Ten core values", sortOrder: 3,
-    content: "<p>The values below guide OCG's project delivery and corporate conduct.</p>",
-    metadata: { values: ["Green Stewardship", "Accountability", "Professionalism", "Ethics and Compliance", "Excellence", "Resilience", "Innovation", "Collaboration", "Leadership", "Value for Money"] },
-  },
+    {
+    pageKey: "about", sectionKey: "values", title: "Our Core Values", sortOrder: 3,
+    content: "<p>OCG's core values guide every project we deliver and every relationship we build.</p>",
+    metadata: { values: [
+      { title: "Green Stewardship", description: "Promoting sustainable practices, environmental responsibility, and climate-resilient development across projects and operations." },
+      { title: "Accountability", description: "Taking responsibility for decisions, performance, and outcomes through transparent and disciplined delivery." },
+      { title: "Professionalism", description: "Applying technical competence, ethical conduct, and consistent standards in every engagement." },
+      { title: "Ethics and Compliance", description: "Operating with integrity and adhering to applicable laws, regulations, and organizational standards." },
+      { title: "Excellence", description: "Pursuing high-quality outcomes through rigorous planning, execution, and continuous improvement." },
+      { title: "Resilience", description: "Adapting to challenges and maintaining momentum in complex operating environments." },
+      { title: "Innovation", description: "Applying modern systems, technology, and practical creativity to improve delivery and value." },
+      { title: "Collaboration", description: "Working across subsidiaries, partners, and stakeholders to deliver integrated solutions." },
+      { title: "Leadership", description: "Setting direction, empowering teams, and demonstrating responsibility in service of long-term goals." },
+      { title: "Value for Money", description: "Delivering efficient, durable, and cost-conscious solutions that create lasting benefit." }
+    ] },
+
   {
     pageKey: "about", sectionKey: "board", title: "Board of Directors", sortOrder: 4,
     content: "<p>OCG's dual-tier governance structure combines strategic board oversight with executive leadership. Appointment dates are not stated in the supplied source and require management confirmation before being described as current.</p>",
@@ -80,7 +91,7 @@ const sections: Section[] = [
     metadata: { reportingPeriod: "Reported profile; appointment dates require confirmation", executives: [
       { name: "Dr. Eng. Mesay Daniel", role: "Group CEO" },
       { name: "Dr. Fekadu Megersa", role: "Deputy CEO, Corporate Services" },
-      { name: "Eng. Habib Kumbi", role: "Deputy CEO, Engineering Operations" },
+      { name: "Eng. Million Bekele", role: "Deputy CEO, Engineering Operations (reported; confirm current official title)" },
       { name: "Eng. Dawit Bekele", role: "Deputy CEO, Design & Contract Administration" },
     ], functions: ["Finance", "Procurement", "HR", "Legal Services", "Planning & Budget", "Business Development", "International Relations"] },
   },

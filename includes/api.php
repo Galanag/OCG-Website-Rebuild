@@ -1,26 +1,116 @@
 <?php
 // Public-site integration for the OCG TypeScript REST API.
 // No secrets or database credentials belong in this file.
+// Performance: request-level memoization, stale-file cache, negative cache,
+// and short timeouts to prevent slow backend from blocking PHP pages.
+
+function ocg_api_runtime(): array {
+    static $runtime = null;
+    if ($runtime !== null) return $runtime;
+    $runtime = [
+        'memo' => [],
+        'page_sections' => [],
+        'up' => null, // null=unknown, true=healthy, false=failing
+        'fail_until' => 0,
+    ];
+    $flag = ocg_cache_file('ocg_api_down_until');
+    if (is_file($flag)) {
+        $until = (int) @file_get_contents($flag);
+        if ($until > time()) $runtime['fail_until'] = $until;
+        elseif ($until > 0) @unlink($flag);
+    }
+    return $runtime;
+}
+
+function &ocg_api_runtime_ref(): array {
+    static $runtime = null;
+    if ($runtime !== null) return $runtime;
+    $runtime = ocg_api_runtime();
+    // Keep a single mutable reference by storing in $GLOBALS-like static.
+    return $runtime;
+}
+
+function ocg_api_state_get(string $key, mixed $default = null): mixed {
+    $r = ocg_api_runtime();
+    return $r[$key] ?? $default;
+}
+
+function ocg_api_state_set(string $key, mixed $value): void {
+    // Use a static holder inside this function for mutability.
+    static $state = null;
+    if ($state === null) {
+        $state = ocg_api_runtime();
+        // Seed from runtime file-based circuit breaker.
+    }
+    $state[$key] = $value;
+    $GLOBALS['__ocg_api_state'] = $state;
+}
+
+function ocg_api_state(): array {
+    if (isset($GLOBALS['__ocg_api_state']) && is_array($GLOBALS['__ocg_api_state'])) {
+        return $GLOBALS['__ocg_api_state'];
+    }
+    $state = ocg_api_runtime();
+    $GLOBALS['__ocg_api_state'] = $state;
+    return $state;
+}
+
+function ocg_api_memo_get(string $key): mixed {
+    $s = ocg_api_state();
+    return $s['memo'][$key] ?? null;
+}
+
+function ocg_api_memo_has(string $key): bool {
+    $s = ocg_api_state();
+    return array_key_exists($key, $s['memo']);
+}
+
+function ocg_api_memo_set(string $key, mixed $value): void {
+    $GLOBALS['__ocg_api_state'] = ocg_api_state();
+    $GLOBALS['__ocg_api_state']['memo'][$key] = $value;
+}
+
+function ocg_api_mark_failure(): void {
+    $GLOBALS['__ocg_api_state'] = ocg_api_state();
+    $GLOBALS['__ocg_api_state']['up'] = false;
+    $until = time() + 15; // short circuit breaker: 15s
+    $GLOBALS['__ocg_api_state']['fail_until'] = $until;
+    @file_put_contents(ocg_cache_file('ocg_api_down_until'), (string) $until, LOCK_EX);
+}
+
+function ocg_api_mark_success(): void {
+    $GLOBALS['__ocg_api_state'] = ocg_api_state();
+    $GLOBALS['__ocg_api_state']['up'] = true;
+    $GLOBALS['__ocg_api_state']['fail_until'] = 0;
+    $flag = ocg_cache_file('ocg_api_down_until');
+    if (is_file($flag)) @unlink($flag);
+}
+
+function ocg_api_is_down(): bool {
+    $s = ocg_api_state();
+    return !empty($s['fail_until']) && (int)$s['fail_until'] > time();
+}
 
 function ocg_api_base(): string {
+    static $base = null;
+    if ($base !== null) return $base;
     $configured = getenv('OCG_API_URL');
-    if ($configured) {
-        return rtrim($configured, '/');
-    }
-    return rtrim(base_url(), '/') . '/api/v1';
+    $base = $configured ? rtrim($configured, '/') : rtrim(base_url(), '/') . '/api/v1';
+    return $base;
 }
 
 function ocg_api_origin(): string {
+    static $origin = null;
+    if ($origin !== null) return $origin;
     $configured = getenv('OCG_API_URL');
     $url = $configured ?: base_url();
     $parts = parse_url($url);
     if (!$parts || !isset($parts['scheme'], $parts['host'])) {
-        return '';
+        $origin = '';
+        return $origin;
     }
     $origin = $parts['scheme'] . '://' . $parts['host'];
-    if (!empty($parts['port'])) {
-        $origin .= ':' . $parts['port'];
-    }
+    if (!empty($parts['port'])) $origin .= ':' . $parts['port'];
     return $origin;
 }
 
@@ -77,6 +167,13 @@ function ocg_api_request(string $method, string $path, array $body = [], array $
     $method = strtoupper($method);
     $path = '/' . ltrim($path, '/');
     $url = ocg_api_base() . $path;
+    $isRead = $method === 'GET' && !$files;
+
+    // Short-circuit read requests during known API outage window.
+    if ($isRead && ocg_api_is_down()) {
+        return ['ok' => false, 'status' => 0, 'data' => null, 'skipped' => true];
+    }
+
     $headers = ['Accept: application/json'];
     $content = '';
     if ($files) {
@@ -87,19 +184,21 @@ function ocg_api_request(string $method, string $path, array $body = [], array $
         $headers[] = 'Content-Type: application/json';
     }
 
-    $timeout = 1.0;
+    $connectMs = $isRead ? 250 : 800;
+    $totalMs = $isRead ? 700 : 1500;
+    $socketTimeout = $isRead ? 1 : 2;
     $oldTimeout = ini_get('default_socket_timeout');
-    ini_set('default_socket_timeout', '1');
+    ini_set('default_socket_timeout', (string) $socketTimeout);
 
-    $curlResult = null;
+    $result = null;
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
         if ($ch !== false) {
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT_MS, 800);
-            curl_setopt($ch, CURLOPT_TIMEOUT_MS, 1500);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT_MS, $connectMs);
+            curl_setopt($ch, CURLOPT_TIMEOUT_MS, $totalMs);
             curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
             curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
@@ -114,28 +213,24 @@ function ocg_api_request(string $method, string $path, array $body = [], array $
             curl_close($ch);
             if ($oldTimeout !== false) ini_set('default_socket_timeout', (string) $oldTimeout);
             if ($err !== 0 || $raw === false) {
-                return ['ok' => false, 'status' => $status ?: 0, 'data' => null];
+                if ($isRead) ocg_api_mark_failure();
+                return ['ok' => false, 'status' => $status ?: 0, 'data' => null, 'error' => $err ?: 'request_failed'];
             }
-            $curlResult = [$status, $raw];
+            $result = [$status, $raw];
         }
     }
 
-    if ($curlResult !== null) {
-        [$status, $raw] = $curlResult;
-    } else {
+    if ($result === null) {
         $context = stream_context_create([
             'http' => [
                 'method' => $method,
                 'header' => implode("\r\n", $headers),
                 'content' => $content,
-                'timeout' => $timeout,
+                'timeout' => $socketTimeout,
                 'ignore_errors' => true,
                 'protocol_version' => '1.1',
             ],
-            'ssl' => [
-                'verify_peer' => true,
-                'verify_peer_name' => true,
-            ],
+            'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
         ]);
         $http_response_header = [];
         $raw = @file_get_contents($url, false, $context);
@@ -148,15 +243,19 @@ function ocg_api_request(string $method, string $path, array $body = [], array $
         }
         if ($oldTimeout !== false) ini_set('default_socket_timeout', (string) $oldTimeout);
         if ($raw === false) {
+            if ($isRead) ocg_api_mark_failure();
             return ['ok' => false, 'status' => $status ?: 0, 'data' => null];
         }
+        $result = [$status, $raw];
     }
 
+    [$status, $raw] = $result;
     $data = json_decode($raw, true);
-    if (json_last_error() !== JSON_ERROR_NONE) {
-        $data = null;
-    }
-    return ['ok' => $status >= 200 && $status < 300, 'status' => $status, 'data' => is_array($data) ? $data : null];
+    if (json_last_error() !== JSON_ERROR_NONE) $data = null;
+    $ok = $status >= 200 && $status < 300;
+    if ($ok) ocg_api_mark_success();
+    elseif ($isRead && ($status === 0 || $status >= 500)) ocg_api_mark_failure();
+    return ['ok' => $ok, 'status' => $status, 'data' => is_array($data) ? $data : null];
 }
 
 function ocg_cache_file(string $key): string {
@@ -168,43 +267,130 @@ function ocg_cache_file(string $key): string {
  * @return array|null
  */
 function ocg_api_content(string $resource, array $params = [], int $ttl = 30): ?array {
+    $query = $params ? '?' . http_build_query($params) : '';
+    $memoKey = 'GET:' . $resource . $query;
+    if (ocg_api_memo_has($memoKey)) return ocg_api_memo_get($memoKey);
+
     $cacheKey = 'ocg_' . md5($resource . '|' . json_encode($params));
     $cacheFile = ocg_cache_file($cacheKey);
-    $fresh = false;
-    if (is_file($cacheFile) && (time() - filemtime($cacheFile) < $ttl)) {
-        $cached = json_decode(file_get_contents($cacheFile), true);
-        if (is_array($cached)) {
-            return $cached;
-        }
-        $fresh = true;
-    }
-    $query = $params ? '?' . http_build_query($params) : '';
-    $response = ocg_api_request('GET', $resource . $query);
-    if ($response['ok'] && isset($response['data']['data'])) {
-        $data = $response['data']['data'];
-        if (is_array($data)) {
-            @file_put_contents($cacheFile, json_encode($data), LOCK_EX);
-            return $data;
-        }
-    }
+    $staleTtl = max($ttl * 20, 300);
+    $cached = null;
     if (is_file($cacheFile)) {
-        $cached = json_decode(file_get_contents($cacheFile), true);
-        if (is_array($cached)) {
-            return $cached;
+        $mtime = @filemtime($cacheFile);
+        $age = $mtime ? (time() - $mtime) : PHP_INT_MAX;
+        $fresh = $age < $ttl;
+        $stale = $age < $staleTtl;
+        $raw = @file_get_contents($cacheFile);
+        $decoded = is_string($raw) ? json_decode($raw, true) : null;
+        if (is_array($decoded)) {
+            $cached = $decoded;
+            if ($fresh) {
+                ocg_api_memo_set($memoKey, $cached);
+                return $cached;
+            }
+            if (!$stale) {
+                $cached = null; // expired beyond stale window
+            }
         }
     }
-    return null;
+
+    // If backend is in outage window, avoid network call and use stale cache.
+    if (ocg_api_is_down()) {
+        ocg_api_memo_set($memoKey, $cached);
+        return $cached;
+    }
+
+    $response = ocg_api_request('GET', $resource . $query);
+    if ($response['ok'] && isset($response['data']['data']) && is_array($response['data']['data'])) {
+        $data = $response['data']['data'];
+        @file_put_contents($cacheFile, json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX);
+        ocg_api_memo_set($memoKey, $data);
+        return $data;
+    }
+
+    // Do not memoize transient failures when no stale cache exists; allow recovery on next call.
+    if ($cached !== null) {
+        ocg_api_memo_set($memoKey, $cached);
+    }
+    return $cached;
+}
+
+function ocg_api_item(string $resource, string $id): ?array {
+    $memoKey = 'ITEM:' . $resource . ':' . $id;
+    if (ocg_api_memo_has($memoKey)) return ocg_api_memo_get($memoKey);
+    $cacheFile = ocg_cache_file('ocg_item_' . md5($resource . '|' . $id));
+    $ttl = 60;
+    $staleTtl = 600;
+    $cached = null;
+    if (is_file($cacheFile)) {
+        $mtime = @filemtime($cacheFile);
+        $age = $mtime ? (time() - $mtime) : PHP_INT_MAX;
+        $raw = @file_get_contents($cacheFile);
+        $decoded = is_string($raw) ? json_decode($raw, true) : null;
+        if (is_array($decoded)) {
+            $cached = $decoded;
+            if ($age < $ttl) { ocg_api_memo_set($memoKey, $cached); return $cached; }
+            if ($age >= $staleTtl) $cached = null;
+        }
+    }
+    if (ocg_api_is_down()) {
+        if ($cached !== null) ocg_api_memo_set($memoKey, $cached);
+        return $cached;
+    }
+    $response = ocg_api_request('GET', $resource . '/' . rawurlencode($id));
+    if ($response['ok'] && isset($response['data']['data']) && is_array($response['data']['data'])) {
+        @file_put_contents($cacheFile, json_encode($response['data']['data'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX);
+        ocg_api_memo_set($memoKey, $response['data']['data']);
+        return $response['data']['data'];
+    }
+    if ($cached !== null) ocg_api_memo_set($memoKey, $cached);
+    return $cached;
 }
 
 /**
- * @return array|null
+ * @return array<string,mixed>|null
  */
-function ocg_api_item(string $resource, string $id): ?array {
-    $response = ocg_api_request('GET', $resource . '/' . rawurlencode($id));
+function ocg_public_stats(): ?array {
+    $memoKey = 'GET:/stats';
+    if (ocg_api_memo_has($memoKey)) return ocg_api_memo_get($memoKey);
+    $cacheFile = ocg_cache_file('ocg_stats');
+    $ttl = 60;
+    $staleTtl = 600;
+    $cached = null;
+    if (is_file($cacheFile)) {
+        $mtime = @filemtime($cacheFile);
+        $age = $mtime ? (time() - $mtime) : PHP_INT_MAX;
+        $raw = @file_get_contents($cacheFile);
+        $decoded = is_string($raw) ? json_decode($raw, true) : null;
+        if (is_array($decoded)) {
+            $cached = $decoded;
+            if ($age < $ttl) { ocg_api_memo_set($memoKey, $decoded); return $decoded; }
+            if ($age >= $staleTtl) $cached = null;
+        }
+    }
+    if (ocg_api_is_down()) {
+        if ($cached !== null) ocg_api_memo_set($memoKey, $cached);
+        return $cached;
+    }
+    $response = ocg_api_request('GET', '/stats');
     if ($response['ok'] && isset($response['data']['data']) && is_array($response['data']['data'])) {
+        @file_put_contents($cacheFile, json_encode($response['data']['data'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX);
+        ocg_api_memo_set($memoKey, $response['data']['data']);
         return $response['data']['data'];
     }
-    return null;
+    if ($cached !== null) ocg_api_memo_set($memoKey, $cached);
+    return $cached;
+}
+
+function ocg_page_sections(string $page): array {
+    $GLOBALS['__ocg_api_state'] = ocg_api_state();
+    if (isset($GLOBALS['__ocg_api_state']['page_sections'][$page])) {
+        return $GLOBALS['__ocg_api_state']['page_sections'][$page];
+    }
+    $data = ocg_api_content('page-sections', ['page' => $page], 60);
+    $sections = is_array($data) ? $data : [];
+    $GLOBALS['__ocg_api_state']['page_sections'][$page] = $sections;
+    return $sections;
 }
 
 /**
@@ -225,39 +411,14 @@ function ocg_api_post_multipart(string $path, array $fields, array $files = []):
 }
 
 function ocg_media_url(mixed $asset): ?string {
-    if (!is_array($asset)) {
-        return null;
-    }
+    if (!is_array($asset)) return null;
     $url = $asset['url'] ?? null;
-    if (!is_string($url) || $url === '') {
-        return null;
-    }
-    if (preg_match('#^https?://#i', $url)) {
-        return $url;
-    }
+    if (!is_string($url) || $url === '') return null;
+    if (preg_match('#^https?://#i', $url)) return $url;
     $origin = ocg_api_origin();
-    if ($origin && str_starts_with($url, '/')) {
-        return $origin . $url;
-    }
+    if ($origin && str_starts_with($url, '/')) return $origin . $url;
     return $url;
 }
-
-/**
- * @return array<string,mixed>|null
- */
-function ocg_public_stats(): ?array {
-    $response = ocg_api_request('GET', '/stats');
-    if ($response['ok'] && isset($response['data']['data']) && is_array($response['data']['data'])) {
-        return $response['data']['data'];
-    }
-    return null;
-}
-
-function ocg_page_sections(string $page): array {
-    $data = ocg_api_content('page-sections', ['page' => $page]);
-    return is_array($data) ? $data : [];
-}
-
 function ocg_page_section(string $page, string $key, array $fallback = []): array {
     foreach (ocg_page_sections($page) as $section) {
         if (($section['sectionKey'] ?? '') === $key) {

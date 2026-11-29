@@ -19,7 +19,14 @@ $why = ocg_corporate_metadata('services', 'why-choose');
 <?= ocg_corporate_section('services', 'operational-capacity', 'Operational capacity') ?>
 <?= ocg_corporate_section('services', 'equipment', 'Heavy Machinery Fleet') ?>
 <?= ocg_corporate_section('services', 'properties', 'Strategic Real Properties') ?>
-<?= ocg_corporate_section('services', 'quality', 'Global Standards & ISO') ?>
+<section class="section section-muted" id="quality"><div class="container">
+  <div class="section-heading"><div><span class="eyebrow">Operational capacity &amp; quality</span><h2>Backed by heavy equipment, strategic properties, and international standards</h2></div></div>
+  <div class="cards-grid">
+    <article class="service-card"><div class="service-body"><h3>Heavy Machinery &amp; Fleet</h3><p>Modern equipment fleet: high-capacity excavators, cranes, bulldozers, and earthmovers maintained under strict inspection schedules to minimize downtime.</p></div></article>
+    <article class="service-card"><div class="service-body"><h3>Strategic Real Estate &amp; Logistics</h3><p>Company-owned offices, warehouses, and hotels in Addis Ababa, Adama, Ambo, Arjo, Metu, Dukem, and Langano. Localized hubs cut transport costs, prevent inventory shortages, and support local tourism.</p></div></article>
+    <article class="service-card"><div class="service-body"><h3>Standards &amp; Certifications</h3><p>Full adherence to IFRS and Result-Based Monitoring and Evaluation Framework (RBMEF). OCG &amp; ECO: ISO 9001:2015 (QMS). OCC: ISO 9001:2015, ISO 14001:2015, ISO 45001:2018. Memberships: Laboratory Association of Ethiopia; Ethiopian Consulting Engineers and Architects Association. <span class="notice-legal">All certifications/memberships require current validity/scope confirmation.</span></p></div></article>
+  </div>
+</div></section>
 
 <section class="section section-muted" id="clients"><div class="container"><div class="section-heading"><div><span class="eyebrow">Clients and partners</span><h2>Key institutional clients &amp; partners.</h2><p>Names are reproduced as reported and do not imply endorsement.</p></div></div>
 <div class="cards-grid"><?php foreach (($clients['groups'] ?? []) as $group): ?><article class="service-card" style="min-height:0"><div class="service-body"><h3><?= e($group['title'] ?? '') ?></h3><ul class="check-list"><?php foreach (($group['items'] ?? []) as $item): ?><li><?= e($item) ?></li><?php endforeach; ?></ul></div></article><?php endforeach; ?></div>

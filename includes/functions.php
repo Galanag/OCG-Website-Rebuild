@@ -88,9 +88,15 @@ function nav_is_active(array $files): bool {
 function image_url(string $path): string {
     $path = ltrim($path, '/');
     // Prefer local downloaded asset when available to avoid external TLS/availability issues.
+    // Check legacy folder first (for migrated WP images with sanitized paths)
     $local = dirname(__DIR__) . '/assets/img/legacy/' . str_replace(['/', '\\'], '-', $path);
     if (is_file($local)) {
         return rtrim(base_url(), '/') . '/assets/img/legacy/' . rawurlencode(basename($local));
+    }
+    // Check main assets/img folder
+    $localMain = dirname(__DIR__) . '/assets/img/' . $path;
+    if (is_file($localMain)) {
+        return rtrim(base_url(), '/') . '/assets/img/' . rawurlencode(basename($localMain));
     }
     $legacyHostFiles = [
         'Walabu-Kegna.jpg',

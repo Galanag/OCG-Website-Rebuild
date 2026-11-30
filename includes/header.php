@@ -43,21 +43,22 @@ $bodyClass = $bodyClass ?? '';
     <nav class="primary-nav" id="primary-navigation" data-navigation aria-label="Primary navigation">
       <a class="nav-link <?= nav_is_active(['index.php']) ? 'active' : '' ?>" href="index.php">Home</a>
       <div class="nav-dropdown" data-dropdown>
-        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['about.php','vision-mission.php','subsidiaries.php','financial-performance.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>About OCG <span class="chevron" aria-hidden="true">⌄</span></button>
-        <div class="dropdown-panel" role="menu">
-          <a role="menuitem" href="about.php">Company Profile</a>
-          <a role="menuitem" href="vision-mission.php">Vision &amp; Mission</a>
-          <a role="menuitem" href="leadership.php">Leadership &amp; Governance</a>
-          <a role="menuitem" href="about.php#ceo-message">CEO Message</a>
-          <a role="menuitem" href="subsidiaries.php">Subsidiaries</a>
+        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['about.php','vision-mission.php','subsidiaries.php','financial-performance.php','leadership.php','strategy.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="about-ocg-dropdown" data-dropdown-toggle>About OCG <span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="dropdown-panel" id="about-ocg-dropdown" role="menu">
+          <a role="menuitem" href="about.php#overview">Overview</a>
+          <a role="menuitem" href="about.php#group-profile">Group Profile</a>
+          <a role="menuitem" href="about.php#subsidiaries">Our Subsidiaries</a>
+          <a role="menuitem" href="about.php#leadership">Leadership</a>
+          <!-- <a role="menuitem" href="about.php#strategy">Strategy</a> -->
+          <a role="menuitem" href="about.php#capabilities">Capabilities</a>
+          <!-- <a role="menuitem" href="about.php#commitment">Contact</a> -->
         </div>
       </div>
       <a class="nav-link <?= nav_is_active(['services.php','services-projects.php','why-choose-us.php']) ? 'active' : '' ?>" href="services.php">Services</a>
       <a class="nav-link <?= nav_is_active(['projects.php','project-detail.php']) ? 'active' : '' ?>" href="projects.php">Projects</a>
-      <a class="nav-link <?= nav_is_active(['strategy.php','financial-performance.php']) ? 'active' : '' ?>" href="strategy.php">Strategy</a>
       <div class="nav-dropdown" data-dropdown>
-        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['news.php','news-detail.php','announcements.php','announcement-detail.php','events.php','event-detail.php','photo.php','gallery.php','video.php','documents.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>News &amp; Media <span class="chevron" aria-hidden="true">⌄</span></button>
-        <div class="dropdown-panel" role="menu">
+        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['news.php','news-detail.php','announcements.php','announcement-detail.php','events.php','event-detail.php','photo.php','gallery.php','video.php','documents.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="news-media-dropdown" data-dropdown-toggle>News & Media <span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="dropdown-panel" id="news-media-dropdown" role="menu">
           <a role="menuitem" href="news.php">News</a>
           <a role="menuitem" href="announcements.php">Announcements</a>
           <a role="menuitem" href="events.php">Events</a>
@@ -67,8 +68,8 @@ $bodyClass = $bodyClass ?? '';
         </div>
       </div>
       <div class="nav-dropdown" data-dropdown>
-        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['tenders.php','vacancies.php','partner.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>Opportunities <span class="chevron" aria-hidden="true">⌄</span></button>
-        <div class="dropdown-panel" role="menu">
+        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['tenders.php','vacancies.php','partner.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="opportunities-dropdown" data-dropdown-toggle>Opportunities <span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="dropdown-panel" id="opportunities-dropdown" role="menu">
           <a role="menuitem" href="tenders.php">Tenders</a>
           <a role="menuitem" href="vacancies.php">Vacancies</a>
           <a role="menuitem" href="partner.php">Partnerships</a>

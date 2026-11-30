@@ -18,18 +18,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  selectAll<HTMLButtonElement>('[data-dropdown-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
+  // Dropdown handling with accessibility support
+  const dropdownGroups = selectAll<HTMLElement>('[data-dropdown]');
+  const dropdownTriggers = selectAll<HTMLButtonElement>('[data-dropdown-toggle]');
+
+  function closeAllDropdowns(exceptGroup?: HTMLElement): void {
+    dropdownGroups.forEach((group) => {
+      if (group !== exceptGroup) {
+        group.classList.remove('is-open');
+        const trigger = selectOne<HTMLButtonElement>('[data-dropdown-toggle]', group);
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  dropdownTriggers.forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       const group = button.closest<HTMLElement>('[data-dropdown]');
       if (!group) return;
       const opened = group.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(opened));
-      selectAll<HTMLElement>('[data-dropdown]').forEach((other) => {
-        if (other !== group) {
-          other.classList.remove('is-open');
-          selectOne<HTMLButtonElement>('[data-dropdown-toggle]', other)?.setAttribute('aria-expanded', 'false');
-        }
-      });
+      if (opened) {
+        closeAllDropdowns(group);
+      }
+    });
+  });
+
+  // Close dropdowns on Escape key
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeAllDropdowns();
+      // Also close mobile menu if open
+      if (navigation?.classList.contains('is-open')) {
+        navigation.classList.remove('is-open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // Close dropdowns on click outside
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (!target.closest('[data-dropdown]')) {
+      closeAllDropdowns();
+    }
+  });
+
+  // Close dropdowns when clicking on a dropdown menu item
+  selectAll<HTMLAnchorElement>('.dropdown-panel a[role="menuitem"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeAllDropdowns();
+    });
+  });
+
+  // Close mobile menu and dropdowns on navigation (for anchor links on same page)
+  selectAll<HTMLAnchorElement>('[data-navigation] a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (navigation?.classList.contains('is-open')) {
+        navigation.classList.remove('is-open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+      }
+      closeAllDropdowns();
     });
   });
 

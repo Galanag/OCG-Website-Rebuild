@@ -27,7 +27,14 @@ app.use(helmet({
 }));
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || env.corsOrigins.includes(origin) || origin === env.PUBLIC_APP_URL || origin === env.API_PUBLIC_URL) {
+    const allowedOrigins = [
+      ...env.corsOrigins,
+      env.PUBLIC_APP_URL,
+      env.API_PUBLIC_URL,
+      'https://ocg-staging.ijadevelopers.com',
+      'https://www.ocg-staging.ijadevelopers.com',
+    ];
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
       return;
     }

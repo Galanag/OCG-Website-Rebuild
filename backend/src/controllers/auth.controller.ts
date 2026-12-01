@@ -11,8 +11,8 @@ import { ApiError } from "../utils/errors.js";
 
 const cookieOptions = {
   httpOnly: true,
-  secure: env.cookieSecure,
-  sameSite: "lax" as const,
+  secure: true, // Required for SameSite: None (cross-site cookies)
+  sameSite: "none" as const, // Required for cross-site cookies
   path: "/",
   maxAge: env.SESSION_TTL_HOURS * 60 * 60 * 1000,
 };

@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 header('X-Robots-Tag: noindex, nofollow');
-// Staging API base URL; can be overridden by OCG_API_URL environment variable
-$apiUrl = getenv('OCG_API_URL') ?: 'https://api.ocg-staging.ijadevelopers.com/api/v1';
+// Wanchi Dandi API base URL; can be overridden by OCG_API_URL environment variable
+$apiUrl = getenv('OCG_API_URL') ?: 'https://ocg.wanchi-dandi.com/api/v1';
 ?>
 <!doctype html>
 <html lang="en">

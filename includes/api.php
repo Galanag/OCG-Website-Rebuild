@@ -95,7 +95,7 @@ function ocg_api_base(): string {
     static $base = null;
     if ($base !== null) return $base;
     $configured = getenv('OCG_API_URL');
-    $base = $configured ? rtrim($configured, '/') : rtrim(base_url(), '/') . '/api/v1';
+    $base = $configured ? rtrim($configured, '/') : 'https://ocg.wanchi-dandi.com/api/v1';
     return $base;
 }
 

@@ -296,15 +296,25 @@ describe("Core functionality tests", () => {
       expect(response.body.error.code).toBe("INVALID_CREDENTIALS");
     });
 
-    it("sets secure cookies on successful login", async () => {
+    it("sets secure cross-origin cookies on successful login", async () => {
       const response = await request(app).post("/api/v1/auth/login").send({
         email: testEmail,
         password: "TestPassword123!",
       });
       expect(response.status).toBe(200);
       const cookies = response.headers["set-cookie"] || [];
-      expect(cookies.some(c => c.includes("ocg_session="))).toBe(true);
-      expect(cookies.some(c => c.includes("ocg_csrf="))).toBe(true);
+      const session = cookies.find((c: string) => c.includes("ocg_session="));
+      const csrf = cookies.find((c: string) => c.includes("ocg_csrf="));
+      expect(session).toBeTruthy();
+      expect(csrf).toBeTruthy();
+      expect(session).toMatch(/HttpOnly/i);
+      expect(session).toMatch(/SameSite=None/i);
+      expect(session).toMatch(/Secure/i);
+      expect(session).toMatch(/Path=\//i);
+      expect(csrf).not.toMatch(/HttpOnly/i);
+      expect(csrf).toMatch(/SameSite=None/i);
+      expect(csrf).toMatch(/Secure/i);
+      expect(csrf).toMatch(/Path=\//i);
     });
 
     it("includes CSRF token in response", async () => {

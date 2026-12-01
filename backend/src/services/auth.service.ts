@@ -156,6 +156,15 @@ export async function sessionUser(token: string | undefined): Promise<{ user: Us
   };
 }
 
+export async function rotateCsrfToken(sessionId: string): Promise<string> {
+  const csrfToken = randomToken();
+  await prisma.session.update({
+    where: { id: sessionId },
+    data: { csrfTokenHash: hashToken(csrfToken) },
+  });
+  return csrfToken;
+}
+
 export async function revokeSession(sessionId: string, userId: string, request: Request): Promise<void> {
   const session = await prisma.session.findFirst({ where: { id: sessionId, userId } });
   if (!session) throw new ApiError(404, "Session not found.");

@@ -119,6 +119,7 @@ describe("OCG API integration", () => {
     expect(response.status).toBe(200);
     expect(response.body.data.user.email).toBe(email);
     expect(response.body.data.permissions).toContain("content:write");
+    expect(response.body.data.csrfToken).toBe(csrf);
   });
 
   it("rejects invalid credentials", async () => {
@@ -127,10 +128,101 @@ describe("OCG API integration", () => {
     expect(response.body.error.code).toBe("INVALID_CREDENTIALS");
   });
 
+  it("supports cross-origin login and CSRF-protected password change", async () => {
+    const origin = "https://ocg-staging.ijadevelopers.com";
+    const changeEmail = `change-${suffix}@ocg.test`;
+    const oldPassword = "Cross-Origin-Password-2026!";
+    const nextPassword = "Cross-Origin-Password-2026!-Next";
+
+    const superAdmin = await prisma.role.findUniqueOrThrow({ where: { name: "SUPER_ADMIN" } });
+    await prisma.user.create({
+      data: {
+        name: "Cross Origin Change Password",
+        email: changeEmail,
+        passwordHash: await hashPassword(oldPassword),
+        mustChangePassword: false,
+        roles: { create: [{ roleId: superAdmin.id }] },
+      },
+    });
+
+    const loginResponse = await request(app)
+      .post("/api/v1/auth/login")
+      .set("Origin", origin)
+      .send({ email: changeEmail, password: oldPassword });
+    expect(loginResponse.status).toBe(200);
+    expect(loginResponse.headers["access-control-allow-origin"]).toBe(origin);
+    expect(loginResponse.headers["access-control-allow-credentials"]).toBe("true");
+
+    const cookies = loginResponse.headers["set-cookie"] || [];
+    const sessionCookie = cookies.find((value: string) => value.startsWith("ocg_session="));
+    const csrfCookie = cookies.find((value: string) => value.startsWith("ocg_csrf="));
+    expect(sessionCookie).toBeTruthy();
+    expect(csrfCookie).toBeTruthy();
+    expect(sessionCookie).toMatch(/HttpOnly/i);
+    expect(sessionCookie).toMatch(/SameSite=None/i);
+    expect(sessionCookie).toMatch(/Secure/i);
+    expect(csrfCookie).not.toMatch(/HttpOnly/i);
+    expect(csrfCookie).toMatch(/SameSite=None/i);
+    expect(csrfCookie).toMatch(/Secure/i);
+
+    const cookieHeader = cookies.map((value: string) => value.split(";")[0]).join("; ");
+    const csrfToken = loginResponse.body.data.csrfToken;
+    expect(typeof csrfToken).toBe("string");
+    expect(csrfToken.length).toBeGreaterThan(10);
+
+    const missing = await request(app)
+      .post("/api/v1/auth/change-password")
+      .set("Origin", origin)
+      .set("Cookie", cookieHeader)
+      .send({ currentPassword: oldPassword, newPassword: nextPassword });
+    expect(missing.status).toBe(403);
+    expect(missing.body.error.code).toBe("CSRF_INVALID");
+
+    const invalid = await request(app)
+      .post("/api/v1/auth/change-password")
+      .set("Origin", origin)
+      .set("Cookie", `${cookieHeader}; ocg_csrf=bad-token`)
+      .set("X-CSRF-Token", "bad-token")
+      .send({ currentPassword: oldPassword, newPassword: nextPassword });
+    expect(invalid.status).toBe(403);
+    expect(invalid.body.error.code).toBe("CSRF_INVALID");
+
+    const changed = await request(app)
+      .post("/api/v1/auth/change-password")
+      .set("Origin", origin)
+      .set("Cookie", cookieHeader)
+      .set("X-CSRF-Token", csrfToken)
+      .send({ currentPassword: oldPassword, newPassword: nextPassword });
+    expect(changed.status).toBe(200);
+    expect(changed.headers["access-control-allow-origin"]).toBe(origin);
+    expect(changed.body.data.changed).toBe(true);
+
+    const oldLogin = await request(app).post("/api/v1/auth/login").send({ email: changeEmail, password: oldPassword });
+    expect(oldLogin.status).toBe(401);
+    const newLogin = await request(app).post("/api/v1/auth/login").send({ email: changeEmail, password: nextPassword });
+    expect(newLogin.status).toBe(200);
+
+    await prisma.session.deleteMany({ where: { user: { email: changeEmail } } });
+    await prisma.user.deleteMany({ where: { email: changeEmail } });
+  });
+
   it("enforces CSRF and role permissions", async () => {
     const missingCsrf = await request(app).post("/api/v1/admin/projects").set("Cookie", cookie).send({});
     expect(missingCsrf.status).toBe(403);
     expect(missingCsrf.body.error.code).toBe("CSRF_INVALID");
+
+    const missingHeader = await request(app).post("/api/v1/admin/projects")
+      .set("Cookie", `${cookie}; ocg_csrf=${csrf}`)
+      .send({});
+    expect(missingHeader.status).toBe(403);
+    expect(missingHeader.body.error.code).toBe("CSRF_INVALID");
+
+    const invalidCsrf = await request(app).post("/api/v1/admin/projects")
+      .set(authHeaders("invalid-token"))
+      .send({});
+    expect(invalidCsrf.status).toBe(403);
+    expect(invalidCsrf.body.error.code).toBe("CSRF_INVALID");
+
     const viewer = await request(app).post("/api/v1/admin/projects")
       .set("Cookie", viewerCookie).set("X-CSRF-Token", viewerCsrf)
       .send({

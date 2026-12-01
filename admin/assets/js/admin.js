@@ -237,7 +237,7 @@ function navigate(route) {
 function currentRoute() {
     return location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
 }
-async function api(path, options = {}) {
+async function api(path, options = {}, retry = true) {
     const method = (options.method || "GET").toUpperCase();
     const headers = new Headers(options.headers);
     if (options.body && !(options.body instanceof FormData))
@@ -252,6 +252,18 @@ async function api(path, options = {}) {
         if (response.status === 401 && !path.startsWith("/auth/")) {
             state.session = null;
             state.forcePasswordChange = false;
+        }
+        if (retry
+            && method !== "GET"
+            && response.status === 403
+            && payload.error?.code === "CSRF_INVALID"
+            && !path.startsWith("/auth/login")
+            && !path.startsWith("/auth/forgot-password")
+            && !path.startsWith("/auth/reset-password")) {
+            const refreshed = await refreshSession();
+            if (refreshed && state.session?.csrfToken) {
+                return api(path, options, false);
+            }
         }
         const error = new Error(payload.error?.message || `Request failed (${response.status}).`);
         error.details = payload.error?.details;

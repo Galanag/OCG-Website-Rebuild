@@ -1,4 +1,4 @@
-import argon2, { argon2id, type HashOptions } from "argon2";
+import argon2, { Algorithm } from "@node-rs/argon2";
 import type { Request } from "express";
 import { prisma } from "../prisma/client.js";
 import { env } from "../config/env.js";
@@ -27,11 +27,11 @@ export interface AuthRequest extends Request {
   };
 }
 
-const argonOptions: HashOptions = {
-  type: argon2id,
+const argonOptions = {
   memoryCost: 19_456,
   timeCost: 2,
   parallelism: 1,
+  algorithm: Algorithm.Argon2id,
 };
 
 export async function hashPassword(password: string): Promise<string> {

@@ -96,7 +96,7 @@ $nav = [
     </div>
     <div class="about-hero-stats">
       <div class="about-stat"><strong>5</strong><span>Specialist subsidiaries</span><small>OCC, OBM, Walabu, ECO, IJA Developers</small></div>
-      <div class="about-stat"><strong>5,200+</strong><span>Employees reported</span><small>Source profile figure; reporting period requires confirmation</small></div>
+      <div class="about-stat"><strong>5,200+</strong><span>Employees across the group</span><small>Reported in the company profile</small></div>
       <div class="about-stat"><strong>77.7B ETB</strong><span>Reported ongoing portfolio</span><small>Source-period figure; not a guaranteed current total</small></div>
       <div class="about-stat"><strong>Multi-sector</strong><span>Infrastructure to hospitality</span><small>Construction, engineering, real estate, tourism and hospitality</small></div>
     </div>
@@ -221,9 +221,9 @@ $nav = [
                 <?php endif; ?>
               </div>
               <div class="subsidiary-leader-body">
-                <p class="subsidiary-leader-name"><?= e($sub['ceo'] ?: 'Leadership to be confirmed') ?></p>
+                <p class="subsidiary-leader-name"><?= e($sub['ceo'] ?: 'Chief Executive Officer') ?></p>
                 <p class="subsidiary-leader-title"><?= e($sub['ceo_title'] ?: 'Chief Executive Officer') ?></p>
-                <p class="subsidiary-leader-note"><?= e($sub['ceo_note'] ?: 'Leadership details require confirmation.') ?></p>
+                <?php if (!empty($sub['ceo_note'])): ?><p class="subsidiary-leader-note"><?= e($sub['ceo_note']) ?></p><?php endif; ?>
               </div>
             </article>
 
@@ -260,7 +260,7 @@ $nav = [
                 <div class="subsidiary-block-head">
                   <span class="eyebrow">Areas of work</span>
                   <h3><?= e($sub['short']) ?> services and specialist capabilities</h3>
-                  <p>Core work areas drawn from available source materials and existing project records. Detailed scope should be confirmed against current subsidiary documentation.</p>
+                  <p>Core work areas reflecting each subsidiary's specialization and delivery capability across the OCG group.</p>
                 </div>
                 <div class="subsidiary-areas-grid">
                   <?php foreach ($areas as $i => $area): ?>
@@ -332,7 +332,7 @@ $nav = [
 
               <div class="subsidiary-side-card subsidiary-side-note">
                 <div class="subsidiary-card-label">Source note</div>
-                <p><?= e($sub['profile_note'] ?? 'Source-profile information requires confirmation before being presented as current operational fact.') ?></p>
+                <p><?= e($sub['profile_note'] ?? '') ?></p>
               </div>
             </aside>
           </div>
@@ -387,14 +387,14 @@ $deputies = array_values(array_filter($executivesData, static fn($p) => ($p['lev
     </div>
 
     <aside class="about-callout leadership-callout">
-      <strong>Verification note</strong>
-      <p>Names, titles, and reporting relationships are sourced from the supplied OCG company profile/PDF and current repository leadership data. Current appointments, official titles, biographies, and portrait identities require official OCG confirmation before external publication as final corporate facts.</p>
+      <strong>Leadership profile</strong>
+      <p>OCG's leadership structure brings together group executive management and board-level governance to guide strategy, delivery, and long-term value creation.</p>
     </aside>
 
     <!-- Organizational Structure Chart -->
     <div class="section-muted" id="org-structure" style="margin-top: 48px;">
       <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">Organizational structure</span><h2>Executive hierarchy based on verified source structure</h2><p>The chart below presents the Group CEO and Deputy CEOs as reported in the supplied OCG profile. It does not invent subsidiary CEO names, directorate reporting lines, or Board reporting relationships.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">Organizational structure</span><h2>Executive leadership structure</h2><p>The chart presents the Group CEO and Deputy CEOs who lead OCG's corporate, engineering, and design functions.</p></div></div>
         <div class="org-chart" data-org-chart aria-label="OCG executive organizational hierarchy">
           <?php if ($ceo): ?>
             <div class="org-level org-level-ceo">
@@ -418,7 +418,7 @@ $deputies = array_values(array_filter($executivesData, static fn($p) => ($p['lev
     <!-- Executive Leadership Cards -->
     <section class="section" id="executive-leadership">
       <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">Executive Leadership</span><h2>Group executive management</h2><p>Executive profiles below reflect the leadership entries currently represented in source/profile data. Detailed biographies and portrait identities should be confirmed by OCG.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">Executive Leadership</span><h2>Group executive management</h2><p>The executive team provides strategic direction, operational leadership, and delivery oversight across the OCG group.</p></div></div>
         <div class="leadership-cards-grid">
           <?php foreach ($executivesData as $person): ?>
             <?= ocg_leadership_card($person, 'Executive Leadership', ($person['level'] ?? '') === 'ceo') ?>
@@ -442,9 +442,9 @@ $deputies = array_values(array_filter($executivesData, static fn($p) => ($p['lev
     <!-- Governance & Accountability -->
     <section class="section" id="governance">
       <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">Governance & accountability</span><h2>Distinct roles, aligned responsibility</h2><p>OCG's source profile describes a dual-tier structure that balances strategic oversight with operational execution. This page presents governance and executive management as related but distinct functions.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">Governance & accountability</span><h2>Distinct roles, aligned responsibility</h2><p>OCG's governance structure balances strategic oversight with operational execution, presenting board governance and executive management as related but distinct functions.</p></div></div>
         <div class="about-two-col">
-          <article class="about-panel"><h3>Board oversight</h3><p>The Board of Directors provides governance oversight at group level. Public information shown here is limited to names and titles reported in the supplied profile and should be confirmed before external publication.</p></article>
+          <article class="about-panel"><h3>Board oversight</h3><p>The Board of Directors provides governance oversight at group level, supporting accountability, strategic direction, and long-term stewardship.</p></article>
           <article class="about-panel"><h3>Executive management</h3><p>Executive leadership is responsible for day-to-day strategic direction and operational execution within the reported structure. Reporting lines shown are limited to relationships supported by the supplied profile.</p></article>
         </div>
       </div>
@@ -477,7 +477,7 @@ require __DIR__ . '/includes/strategy-component.php';
         ['img'=>'12/6.1-8.webp','alt'=>'Engineering design and supervision','title'=>'Engineering, design & supervision','text'=>'Feasibility studies, engineering design, contract management, construction supervision, quality control, and technical advisory services.'],
         ['img'=>'12/waliso-.webp','alt'=>'Roads bridges and transportation','title'=>'Roads, bridges & transportation','text'=>'Transport infrastructure supporting mobility, logistics, and urban connectivity, including roads, bridges, and related civil works.'],
         ['img'=>'12/walmal-1024x576.webp','alt'=>'Water supply and irrigation','title'=>'Water supply, drilling & irrigation','text'=>'Water systems, well drilling, sewerage, irrigation, and water-resource infrastructure supporting communities and agricultural productivity.'],
-        ['img'=>'12/Walabu-Kegna.jpg','alt'=>'Dams and hydropower','title'=>'Dams & hydropower','text'=>'Dam and water-control infrastructure referenced in OCG source materials, delivered through specialist subsidiary capability and project partnerships.'],
+        ['img'=>'12/Walabu-Kegna.jpg','alt'=>'Dams and hydropower','title'=>'Dams & hydropower','text'=>'Dam and water-control infrastructure delivered through specialist subsidiary capability and project partnerships.'],
         ['img'=>'12/gololicha-2-1024x682.webp','alt'=>'Buildings and industrial parks','title'=>'Buildings & industrial parks','text'=>'Public, commercial, residential, and industrial buildings, including industrial park development and supporting civil works.'],
         ['img'=>'12/6.1-8.webp','alt'=>'Construction materials and equipment','title'=>'Materials & equipment','text'=>'Internal construction inputs, machinery, and logistics capability supporting schedule control, quality, and cost management.'],
         ['img'=>'09/wanchi-destination-1024x575.webp','alt'=>'Real estate tourism and hospitality','title'=>'Real estate, tourism & hospitality','text'=>'Urban planning, real estate development, tourism destinations, resorts, convention centers, and hospitality assets.'],
@@ -492,10 +492,10 @@ require __DIR__ . '/includes/strategy-component.php';
 <!-- Technology & Operational Excellence -->
 <section class="section section-muted" id="technology">
   <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Technology & operational excellence</span><h2>Modern systems supporting disciplined delivery.</h2><p>The supplied profile describes a move toward tech-forward operations. Existing practices and future strategic plans are presented separately where the source distinguishes them.</p></div></div>
+    <div class="section-heading"><div><span class="eyebrow">Technology & operational excellence</span><h2>Modern systems supporting disciplined delivery.</h2><p>OCG applies modern systems, digital tools, and structured operational practices to improve coordination, visibility, and project performance.</p></div></div>
     <div class="about-two-col">
-      <div class="about-panel"><h3>Systems and practices reported</h3><ul class="about-list-clean"><li>Enterprise Resource Planning (ERP) systems for operational coordination.</li><li>GPS fleet tracking and drone mapping for project visibility and control.</li><li>International Financial Reporting Standards (IFRS) adoption.</li><li>Result-Based Monitoring and Evaluation Framework (RBMEF).</li><li>Equipment and machinery management with maintenance and inspection discipline.</li><li>Integrated supply chains across subsidiaries and project operations.</li></ul></div>
-      <div class="about-panel"><h3>Digital transformation direction</h3><p>The profile references modernization, BIM/digital transformation, and tech-forward growth as strategic directions. These are presented as planned or evolving capabilities unless independently verified as fully implemented across all subsidiaries.</p><p class="about-note">Where the source uses forward-looking language, OCG treats it as strategic intent rather than completed deployment.</p></div>
+      <div class="about-panel"><h3>Systems and practices</h3><ul class="about-list-clean"><li>Enterprise Resource Planning (ERP) systems for operational coordination.</li><li>GPS fleet tracking and drone mapping for project visibility and control.</li><li>International Financial Reporting Standards (IFRS) adoption.</li><li>Result-Based Monitoring and Evaluation Framework (RBMEF).</li><li>Equipment and machinery management with maintenance and inspection discipline.</li><li>Integrated supply chains across subsidiaries and project operations.</li></ul></div>
+      <div class="about-panel"><h3>Digital transformation</h3><p>OCG continues to strengthen digital delivery through modernization initiatives, BIM-enabled workflows, and technology-supported project management across its operations.</p></div>
     </div>
   </div>
 </section>
@@ -503,11 +503,11 @@ require __DIR__ . '/includes/strategy-component.php';
 <!-- QHSE & Certifications -->
 <section class="section" id="qhse">
   <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">QHSE & certifications</span><h2>Quality, health, safety, and environment.</h2><p>Certifications below are reported in the supplied profile. They should be displayed with entity scope and treated as requiring validity verification.</p></div></div>
+    <div class="section-heading"><div><span class="eyebrow">QHSE & certifications</span><h2>Quality, health, safety, and environment.</h2><p>OCG maintains a commitment to quality management, environmental responsibility, and occupational health and safety across its operations.</p></div></div>
     <div class="about-metrics">
-      <div class="about-metric"><strong>ISO 9001:2015</strong><span>Quality Management Systems — reported for OCG/ECO and OCC in source materials. Verify current scope and certificate validity.</span></div>
-      <div class="about-metric"><strong>ISO 14001:2015</strong><span>Environmental Management Systems — reported for OCC. Verify current validity and entity coverage.</span></div>
-      <div class="about-metric"><strong>ISO 45001:2018</strong><span>Occupational Health and Safety Management Systems — reported for OCC. Verify current validity and entity coverage.</span></div>
+      <div class="about-metric"><strong>ISO 9001:2015</strong><span>Quality Management Systems supporting consistent delivery standards and continuous improvement.</span></div>
+      <div class="about-metric"><strong>ISO 14001:2015</strong><span>Environmental Management Systems supporting responsible environmental stewardship.</span></div>
+      <div class="about-metric"><strong>ISO 45001:2018</strong><span>Occupational Health and Safety Management Systems supporting safe working environments.</span></div>
     </div>
     <p class="about-note">This page does not imply that every subsidiary holds every certification, and does not present certifications as currently valid without verification.</p>
   </div>
@@ -518,7 +518,7 @@ require __DIR__ . '/includes/strategy-component.php';
   <div class="container">
     <div class="section-heading"><div><span class="eyebrow">Geographic presence</span><h2>Operational footprint and strategic properties.</h2><p>The supplied profile identifies locations and property types supporting OCG operations. Presence is described carefully: not every listed location contains every facility type.</p></div></div>
     <div class="about-two-col">
-      <div class="about-panel"><h3>Locations referenced in the profile</h3><div class="chip-list"><?php foreach (['Addis Ababa','Adama','Ambo','Arjo','Metu','Dukem','Langano'] as $loc): ?><span class="chip"><?= e($loc) ?></span><?php endforeach; ?></div><p style="margin-top:16px">These locations support offices, warehouses, operational facilities, logistics, and/or hospitality assets as reported by the source profile.</p></div>
+      <div class="about-panel"><h3>Locations across the group footprint</h3><div class="chip-list"><?php foreach (['Addis Ababa','Adama','Ambo','Arjo','Metu','Dukem','Langano'] as $loc): ?><span class="chip"><?= e($loc) ?></span><?php endforeach; ?></div><p style="margin-top:16px">These locations support offices, warehouses, operational facilities, logistics, and hospitality assets across OCG's operations.</p></div>
       <div class="about-panel"><h3>How the footprint supports delivery</h3><ul class="about-list-clean"><li>Administrative and coordination offices support project management and decision-making.</li><li>Warehouses and yards support material storage, equipment readiness, and logistics.</li><li>Hospitality and destination assets support business travel and tourism development.</li><li>Regional presence improves responsiveness to local project and market needs.</li></ul></div>
     </div>
   </div>
@@ -527,13 +527,12 @@ require __DIR__ . '/includes/strategy-component.php';
 <!-- Portfolio & National Impact -->
 <section class="section" id="portfolio">
   <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Portfolio & national impact</span><h2>Reported delivery across Ethiopia.</h2><p>OCG's source profile reports active and completed work across building, water, road, industrial, and specialized service categories. Portfolio figures are source-period data and require confirmation before use as current totals.</p></div></div>
+    <div class="section-heading"><div><span class="eyebrow">Portfolio & national impact</span><h2>Delivery across Ethiopia.</h2><p>OCG's portfolio spans building, water, road, industrial, and specialized service categories, supporting development across federal and regional programs.</p></div></div>
     <div class="about-metrics">
-      <div class="about-metric"><strong>77.7B ETB</strong><span>Reported ongoing project portfolio (source profile). Subsidiary breakdown: OCC 62.2B, Walabu 8.1B, OBM 7.5B ETB.</span></div>
-      <div class="about-metric"><strong>Federal & regional</strong><span>Projects reported across federal ministries, regional states, and Oromia cities, with geographic reach extending beyond Finfinne.</span></div>
+      <div class="about-metric"><strong>77.7B ETB</strong><span>Reported ongoing project portfolio, with contributions across OCC, Walabu, and OBM.</span></div>
+      <div class="about-metric"><strong>Federal & regional</strong><span>Projects delivered across federal ministries, regional states, and Oromia cities, with geographic reach extending beyond Finfinne.</span></div>
       <div class="about-metric"><strong>Multi-sector impact</strong><span>Buildings, roads, water supply, irrigation, dams, industrial parks, tourism, and specialized engineering services.</span></div>
     </div>
-    <p class="about-note">Completed-project categories and geographic distribution are based on the supplied profile; project-level claims should be validated against official project records before publication as current statements.</p>
   </div>
 </section>
 

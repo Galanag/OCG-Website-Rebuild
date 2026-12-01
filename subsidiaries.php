@@ -111,9 +111,9 @@ require __DIR__ . '/includes/header.php';
               <?php endif; ?>
             </div>
             <div class="subsidiary-leader-body">
-              <p class="subsidiary-leader-name"><?= e($sub['ceo'] ?: 'Leadership to be confirmed') ?></p>
+              <p class="subsidiary-leader-name"><?= e($sub['ceo'] ?: 'Chief Executive Officer') ?></p>
               <p class="subsidiary-leader-title"><?= e($sub['ceo_title'] ?: 'Chief Executive Officer') ?></p>
-              <p class="subsidiary-leader-note"><?= e($sub['ceo_note'] ?: 'Leadership details require confirmation.') ?></p>
+              <?php if (!empty($sub['ceo_note'])): ?><p class="subsidiary-leader-note"><?= e($sub['ceo_note']) ?></p><?php endif; ?>
             </div>
           </article>
 
@@ -150,7 +150,7 @@ require __DIR__ . '/includes/header.php';
               <div class="subsidiary-block-head">
                 <span class="eyebrow">Areas of work</span>
                 <h3><?= e($sub['short']) ?> services and specialist capabilities</h3>
-                <p>Core work areas drawn from available source materials and existing project records. Detailed scope should be confirmed against current subsidiary documentation.</p>
+                <p>Core work areas reflecting each subsidiary's specialization and delivery capability across the OCG group.</p>
               </div>
               <div class="subsidiary-areas-grid">
                 <?php foreach ($areas as $i => $area): ?>
@@ -222,7 +222,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="subsidiary-side-card subsidiary-side-note">
               <div class="subsidiary-card-label">Source note</div>
-              <p><?= e($sub['profile_note'] ?? 'Source-profile information requires confirmation before being presented as current operational fact.') ?></p>
+              <p><?= e($sub['profile_note'] ?? '') ?></p>
             </div>
           </aside>
         </div>

@@ -154,17 +154,24 @@ document.addEventListener('DOMContentLoaded', () => {
             if (groupEl)
                 groupEl.textContent = profile.group || '';
             if (bioEl)
-                bioEl.textContent = profile.bio || 'Biography requires official confirmation.';
-            if (verificationEl)
-                verificationEl.textContent = profile.verification || 'Official confirmation required.';
-            if (sourceEl)
-                sourceEl.textContent = profile.source || 'Source confirmation required.';
-            if (portraitNoteEl)
-                portraitNoteEl.textContent = profile.portraitNote || (profile.portrait ? 'Portrait identity requires official confirmation.' : 'No verified portrait available.');
+                bioEl.textContent = profile.bio || '';
+            if (verificationEl) {
+                verificationEl.textContent = profile.verification || '';
+                verificationEl.closest('[data-leader-meta-verification]')?.toggleAttribute('hidden', !profile.verification);
+            }
+            if (sourceEl) {
+                sourceEl.textContent = profile.source || '';
+                sourceEl.closest('[data-leader-meta-source]')?.toggleAttribute('hidden', !profile.source);
+            }
+            if (portraitNoteEl) {
+                const note = profile.portraitNote || '';
+                portraitNoteEl.textContent = note;
+                portraitNoteEl.closest('div')?.toggleAttribute('hidden', note === '');
+            }
             if (mediaEl) {
                 mediaEl.innerHTML = profile.portrait
                     ? `<img src="${profile.portrait}" alt="${profile.name} portrait" width="640" height="800">`
-                    : `<div class="leader-avatar-fallback leader-avatar-fallback-large" aria-hidden="true"><span>${(profile.name || 'OCG').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('')}</span></div><p class="leader-modal-placeholder-note">Photo pending official confirmation.</p>`;
+                    : `<div class="leader-avatar-fallback leader-avatar-fallback-large" aria-hidden="true"><span>${(profile.name || 'OCG').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('')}</span></div>`;
             }
             modal.hidden = false;
             modal.setAttribute('aria-hidden', 'false');

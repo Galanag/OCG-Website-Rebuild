@@ -72,7 +72,7 @@ endif;
         <div>
             <span class="eyebrow">2019 (2026/2027) Outlook</span>
             <h2>Six Strategic Pillars for 2019 and Beyond</h2>
-            <p>Transitioning from a traditional builder into a specialized, tech-forward regional powerhouse. This strategy is presented from the supplied source profile and should be confirmed before being treated as a current approved plan.</p>
+            <p>Transitioning from a traditional builder into a specialized, tech-forward regional powerhouse through disciplined execution, innovation, and strategic growth.</p>
         </div>
     </div>
     <?php endif; ?>
@@ -102,7 +102,7 @@ endif;
         <div>
             <span class="eyebrow">Financial strategy</span>
             <h2>8-Point Revenue & Margin Enhancement Strategy</h2>
-            <p>The source PPT titles this as an eight-point strategy, but only seven numbered items are visible in the supplied presentation. The seven visible items are listed below; the missing eighth item requires official confirmation.</p>
+            <p>OCG's strategic direction is organized around key priorities that guide growth, delivery capability, and long-term value creation.</p>
         </div>
     </div>
     <?php endif; ?>

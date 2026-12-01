@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php'; require __DIR__ . '/includes/page-hero
       <article class="service-card"><div class="service-body"><span class="service-no">09</span><h3>Laboratory &amp; Material Testing</h3><p>Advanced materials testing laboratories and quality assurance support for construction and infrastructure projects.</p></div></article>
       <article class="service-card"><div class="service-body"><span class="service-no">10</span><h3>Contract Management &amp; ESIA</h3><p>Contract management, urban planning, and Environmental and Social Impact Assessment (ESIA) services.</p></div></article>
       <article class="service-card"><div class="service-body"><span class="service-no">11</span><h3>Construction Material Production</h3><p>Internal construction input production to strengthen supply-chain reliability and project efficiency.</p></div></article>
-      <article class="service-card"><div class="service-body"><span class="service-no">12</span><h3>Tourism, Resorts &amp; Hospitality</h3><p>Eco-tourism, resort development, convention centers, and hospitality assets, including Wanchi Dendi and Langano-related development profiles reported in source materials.</p></div></article>
+      <article class="service-card"><div class="service-body"><span class="service-no">12</span><h3>Tourism, Resorts &amp; Hospitality</h3><p>Eco-tourism, resort development, convention centers, and hospitality assets, including destination development at Wanchi Dendi and Langano.</p></div></article>
     </div>
   </div></section>
   <section class="section section-muted"><div class="container split-grid">

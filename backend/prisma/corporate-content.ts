@@ -87,11 +87,11 @@ const sections: Section[] = [
   },
   {
     pageKey: "about", sectionKey: "executives", title: "Executive management", sortOrder: 5,
-    content: "<p>OCG's executive management team steers long-term vision, governance, engineering operations, design and contract administration. Functional directors lead Finance, Procurement, HR, Legal Services, Planning &amp; Budget, Business Development, and International Relations. Current-incumbent confirmation is required where appointment dates are not stated.</p>",
-    metadata: { reportingPeriod: "Reported profile; appointment dates require confirmation", executives: [
+    content: "<p>OCG's executive management team steers long-term vision, governance, engineering operations, design and contract administration. Functional directors lead Finance, Procurement, HR, Legal Services, Planning &amp; Budget, Business Development, and International Relations.</p>",
+    metadata: { reportingPeriod: "Reported profile", executives: [
       { name: "Dr. Eng. Mesay Daniel", role: "Group CEO" },
       { name: "Dr. Fekadu Megersa", role: "Deputy CEO, Corporate Services" },
-      { name: "Eng. Million Bekele", role: "Deputy CEO, Engineering Operations (reported; confirm current official title)" },
+      { name: "Eng. Million Bekele", role: "Deputy CEO, Engineering Operations" },
       { name: "Eng. Dawit Bekele", role: "Deputy CEO, Design & Contract Administration" },
     ], functions: ["Finance", "Procurement", "HR", "Legal Services", "Planning & Budget", "Business Development", "International Relations"] },
   },

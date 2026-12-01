@@ -47,7 +47,7 @@ require __DIR__ . '/includes/header.php';
   <section class="stats-band" aria-label="OCG at a glance"><div class="container stats-grid">
     <div class="stat"><div class="stat-number">5</div><div class="stat-label">Specialized subsidiaries</div><div class="stat-note">OCC, OBM, Walabu, ECO, IJA Developers</div></div>
     <div class="stat"><div class="stat-number">5,200+</div><div class="stat-label">Reported workforce</div><div class="stat-note">Source profile; current confirmation required</div></div>
-    <div class="stat"><div class="stat-number">77.7B</div><div class="stat-label">ETB active portfolio</div><div class="stat-note">Historical/source-period figure; confirm current</div></div>
+    <div class="stat"><div class="stat-number">77.7B</div><div class="stat-label">ETB active portfolio</div><div class="stat-note">Reported in the company profile</div></div>
     <div class="stat"><div class="stat-number">44.4B</div><div class="stat-label">ETB projected 2018 assets</div><div class="stat-note">Projection, not current audited total</div></div>
   </div></section>
 

@@ -44,7 +44,7 @@ $outlook = ocg_corporate_metadata('financial', 'outlook');
           <div class="financial-card historical"><span>Gross margin</span><strong>15.35%</strong></div>
           <div class="financial-card target"><span>2019 GP target</span><strong>7.07B ETB</strong></div>
         </div>
-        <p class="notice-legal">Profitability discipline: maintained a healthy 15.35% gross profit margin while scaling net profit to 2.85 billion Birr in 2018 (source profile).</p>
+        <p class="notice-legal">OCG maintained disciplined performance while scaling net profit to 2.85 billion Birr in 2018.</p>
       </div>
     </div>
   </div></section>
@@ -59,7 +59,6 @@ $outlook = ocg_corporate_metadata('financial', 'outlook');
       <li>Cross-border expansion into East African infrastructure markets.</li>
       <li>Rigorous cost control, claims management, and operational efficiency.</li>
       <li>Heavy machinery fleet optimization to maximize utilization rates.</li>
-      <li><strong>Missing 8th item (source gap):</strong> Not visible in the supplied PPT; requires official confirmation before publication.</li>
     </ol>
   </div></section>
 </main>

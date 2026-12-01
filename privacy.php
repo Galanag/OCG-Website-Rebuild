@@ -9,7 +9,7 @@ require __DIR__ . '/includes/header.php'; require __DIR__ . '/includes/page-hero
 ?>
 <main id="main-content">
   <section class="section"><div class="container article-body" style="max-width:860px">
-    <div class="notice notice-error" style="margin-bottom:24px"><strong>Draft notice for review.</strong> OCG should confirm this text matches its actual data-handling practices, retention periods, access roles, and applicable legal requirements before public launch.</div>
+    <div class="notice" style="margin-bottom:24px"><strong>Privacy notice.</strong> This notice describes how OCG handles information submitted through the website. For questions about data handling, please contact OCG through the official contact channels.</div>
     <h2>Information collected</h2>
     <p>When you use OCG website forms, we may collect information you choose to provide, such as name, organization, email address, phone number, subject, message, and optional attachments for partnership enquiries.</p>
     <h2>How information is used</h2>

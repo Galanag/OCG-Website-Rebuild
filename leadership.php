@@ -55,15 +55,15 @@ require __DIR__ . '/includes/page-hero.php';
         </div>
       </div>
       <aside class="about-callout leadership-callout">
-        <strong>Verification note</strong>
-        <p>Names, titles, and reporting relationships are sourced from the supplied OCG profile/PDF and current repository leadership data. Current appointments, official titles, biographies, and portrait identities require official OCG confirmation before external publication as final corporate facts.</p>
+        <strong>Leadership profile</strong>
+        <p>OCG's leadership structure brings together group executive management and board-level governance to guide strategy, delivery, and long-term value creation.</p>
       </aside>
     </div>
   </section>
 
   <section class="section section-muted" id="org-structure">
     <div class="container">
-      <div class="section-heading"><div><span class="eyebrow">Organizational structure</span><h2>Executive hierarchy based on verified source structure</h2><p>The chart below presents the Group CEO and Deputy CEOs as reported in the supplied OCG profile. It does not invent subsidiary CEO names, directorate reporting lines, or Board reporting relationships.</p></div></div>
+      <div class="section-heading"><div><span class="eyebrow">Organizational structure</span><h2>Executive leadership structure</h2><p>The chart presents the Group CEO and Deputy CEOs who lead OCG's corporate, engineering, and design functions.</p></div></div>
       <div class="org-chart" data-org-chart aria-label="OCG executive organizational hierarchy">
         <?php if ($ceo): ?>
           <div class="org-level org-level-ceo">
@@ -86,7 +86,7 @@ require __DIR__ . '/includes/page-hero.php';
 
   <section class="section" id="executive-leadership">
     <div class="container">
-      <div class="section-heading"><div><span class="eyebrow">Executive Leadership</span><h2>Group executive management</h2><p>Executive profiles below reflect the leadership entries currently represented in source/profile data. Detailed biographies and portrait identities should be confirmed by OCG.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">Executive Leadership</span><h2>Group executive management</h2><p>The executive team provides strategic direction, operational leadership, and delivery oversight across the OCG group.</p></div></div>
       <div class="leadership-cards-grid">
         <?php foreach ($executives as $person): ?>
           <?= ocg_leadership_card($person, 'Executive Leadership', ($person['level'] ?? '') === 'ceo') ?>
@@ -108,9 +108,9 @@ require __DIR__ . '/includes/page-hero.php';
 
   <section class="section" id="governance">
     <div class="container">
-      <div class="section-heading"><div><span class="eyebrow">Governance &amp; accountability</span><h2>Distinct roles, aligned responsibility</h2><p>OCG’s source profile describes a dual-tier structure that balances strategic oversight with operational execution. This page presents governance and executive management as related but distinct functions.</p></div></div>
+      <div class="section-heading"><div><span class="eyebrow">Governance &amp; accountability</span><h2>Distinct roles, aligned responsibility</h2><p>OCG's governance structure balances strategic oversight with operational execution, presenting board governance and executive management as related but distinct functions.</p></div></div>
       <div class="about-two-col">
-        <article class="about-panel"><h3>Board oversight</h3><p>The Board of Directors provides governance oversight at group level. Public information shown here is limited to names and titles reported in the supplied profile and should be confirmed before external publication.</p></article>
+        <article class="about-panel"><h3>Board oversight</h3><p>The Board of Directors provides governance oversight at group level, supporting accountability, strategic direction, and long-term stewardship.</p></article>
         <article class="about-panel"><h3>Executive management</h3><p>Executive leadership is responsible for day-to-day strategic direction and operational execution within the reported structure. Reporting lines shown are limited to relationships supported by the supplied profile.</p></article>
       </div>
     </div>
@@ -140,9 +140,8 @@ require __DIR__ . '/includes/page-hero.php';
           <p class="leader-modal-role" data-leader-modal-role></p>
           <p data-leader-modal-bio></p>
           <dl class="leader-modal-meta">
-            <div><dt>Verification</dt><dd data-leader-modal-verification></dd></div>
-            <div><dt>Source</dt><dd data-leader-modal-source></dd></div>
-            <div><dt>Portrait note</dt><dd data-leader-modal-portrait-note></dd></div>
+            <div data-leader-meta-verification><dt>Status</dt><dd data-leader-modal-verification></dd></div>
+            <div data-leader-meta-source><dt>Source</dt><dd data-leader-modal-source></dd></div>
           </dl>
         </div>
       </div>

@@ -69,13 +69,11 @@ function ocg_leadership_portrait(array $person, string $class = ''): string {
     $role = (string)($person['role'] ?? '');
     $portrait = trim((string)($person['portrait'] ?? ''));
     $initials = ocg_profile_initials($name);
-    $alt = $portrait !== '' ? $name . ' portrait' : $name . ' photo pending confirmation';
-    $note = (string)($person['portrait_note'] ?? '');
+    $alt = $name . ' portrait';
     $img = $portrait !== ''
         ? '<img src="' . e(base_url() . '/' . ltrim($portrait, '/')) . '" alt="' . e($alt) . '" loading="lazy" width="640" height="800">'
-        : '<div class="leader-avatar-fallback" aria-hidden="true"><span>' . e($initials) . '</span></div><span class="sr-only">' . e($alt) . '</span>';
-    $badge = $portrait === '' ? '<span class="leader-photo-badge">Photo pending confirmation</span>' : '';
-    return '<div class="leader-photo ' . e($class) . '" data-portrait-note="' . e($note) . '">' . $img . $badge . '</div>';
+        : '<div class="leader-avatar-fallback" aria-hidden="true"><span>' . e($initials) . '</span></div><span class="sr-only">' . e($name) . '</span>';
+    return '<div class="leader-photo ' . e($class) . '">' . $img . '</div>';
 }
 
 function ocg_leadership_card(array $person, string $group, bool $featured = false): string {
@@ -95,7 +93,6 @@ function ocg_leadership_card(array $person, string $group, bool $featured = fals
         . ($bio !== '' ? '<p class="leader-card-bio">' . e(ocg_excerpt($bio, 140)) . '</p>' : '')
         . '<div class="leader-card-actions">'
         . '<button type="button" class="btn btn-outline btn-small leader-profile-btn" data-leader-open="' . e($id) . '">View profile</button>'
-        . ($verification !== '' ? '<span class="leader-verify-chip">Confirmation required</span>' : '')
         . '</div>'
         . '</div></div></article>';
 }

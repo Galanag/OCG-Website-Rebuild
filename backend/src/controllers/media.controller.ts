@@ -71,11 +71,11 @@ export async function file(request: Request, response: Response, next: NextFunct
   const download = request.query.download === "1" || request.query.download === "true";
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Content-Disposition", `${download ? "attachment" : "inline"}; filename="${encodeURIComponent(asset.originalName)}"`);
-  if (delivery.type === "redirect") {
-    response.redirect(302, delivery.url);
+  if (delivery.type === "file") {
+    response.sendFile(delivery.path, (error: Error | undefined) => {
+      if (error && !response.headersSent) next(error);
+    });
     return;
   }
-  response.sendFile(delivery.path, (error: Error | undefined) => {
-    if (error && !response.headersSent) next(error);
-  });
+  next(new Error("Unknown delivery type"));
 }

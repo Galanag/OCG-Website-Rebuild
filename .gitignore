@@ -27,3 +27,5 @@ storage/media/*
 # Logs and local tooling
 *.log
 .vercel
+docs/source/
+

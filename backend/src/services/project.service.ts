@@ -99,21 +99,26 @@ export async function listProjects(params: {
   const where: Prisma.ProjectWhereInput = { deletedAt: null };
   if (!params.admin) where.published = true;
   if (params.status) where.status = params.status as any;
-  if (params.category) where.category = { contains: params.category, mode: 'insensitive' };
+  if (params.category) where.category = { contains: params.category };
   if (params.featured === "true") where.featured = true;
   if (params.q) {
     where.OR = [
-      { title: { contains: params.q, mode: 'insensitive' } },
-      { reference: { contains: params.q, mode: 'insensitive' } },
-      { shortDescription: { contains: params.q, mode: 'insensitive' } },
-      { location: { contains: params.q, mode: 'insensitive' } },
+      { title: { contains: params.q } },
+      { reference: { contains: params.q } },
+      { shortDescription: { contains: params.q } },
+      { location: { contains: params.q } },
     ];
   }
+  const allowedSorts = new Set(["createdAt", "updatedAt", "publishedAt", "title", "startDate", "plannedCompletionDate", "actualCompletionDate", "progress", "status", "reference", "category"]);
+  const rawSort = params.sort || (params.admin ? "-updatedAt" : "-publishedAt");
+  const desc = rawSort.startsWith("-");
+  const sortKey = (desc ? rawSort.slice(1) : rawSort);
+  const safeSort = allowedSorts.has(sortKey) ? sortKey : (params.admin ? "updatedAt" : "publishedAt");
   const [items, total] = await prisma.$transaction([
     prisma.project.findMany({
       where,
       include: params.admin ? adminInclude : publicInclude,
-      orderBy: params.sort?.startsWith("-") ? { [params.sort.slice(1)]: "desc" } : { [params.sort || "createdAt"]: "asc" },
+      orderBy: { [safeSort]: desc ? "desc" : "asc" } as any,
       skip: params.skip,
       take: params.take,
     }),

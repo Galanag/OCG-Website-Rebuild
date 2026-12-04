@@ -20,6 +20,7 @@
     "db:push": "prisma db push",
     "seed": "prisma db seed",
     "bootstrap:admin": "tsx prisma/bootstrap-admin.ts",
+    "bootstrap:admin:secure": "tsx prisma/bootstrap-admin-secure.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "vercel-build": "prisma generate && tsc -p tsconfig.json"
@@ -28,8 +29,9 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "7.10.1",
-    "argon2": "^0.45.2",
+    "@node-rs/argon2": "^2.2.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.2.3",
@@ -37,12 +39,11 @@
     "express-rate-limit": "^8.7.5",
     "file-type": "^22.3.0",
     "helmet": "^8.3.0",
+    "mariadb": "^3.5.4",
     "multer": "^2.3.0",
     "nodemailer": "^10.6.1",
     "sanitize-html": "^2.18.2",
-    "zod": "^4.6.7",
-    "@prisma/adapter-pg": "7.10.1",
-    "pg": "^8.16.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
@@ -57,7 +58,6 @@
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.1",
-    "@types/pg": "^8.15.5"
+    "vitest": "^5.1.1"
   }
 }

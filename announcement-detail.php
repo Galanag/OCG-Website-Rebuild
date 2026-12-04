@@ -46,3 +46,4 @@ $attachments = $announcement['attachments'] ?? [];
 </div></section>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
+

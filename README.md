@@ -1,3 +1,17 @@
+bHNiR8g7xe$tLNU
+
+
+openssl rand -hex 32
+8cb32159c905d59abb2e725bd84a307c436952758c2df127ad9edf4a5759dc66
+
+
+cd ~/Desktop/Projects/OCG-Website-Rebuild
+
+git add -A
+git commit -m "Update OCG website and CMS"
+
+git push origin feat/supabase-postgres-vercel
+
 # Oro-Construction Group (OCG) Website & CMS
 
 This repository contains the OCG public website and a database-backed administration system. The existing PHP pages remain the public frontend; a separate TypeScript/Express API provides content, authentication, media handling and submissions. Prisma 7 with MySQL/MariaDB is the system of record.

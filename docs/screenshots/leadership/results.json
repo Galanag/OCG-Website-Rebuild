@@ -1,0 +1,70 @@
+{
+  "pages": {
+    "leadership-1440x900": {
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "cards": 19,
+      "boardCards": 11,
+      "execCards": 8,
+      "title": "Leadership & Governance | OCG"
+    },
+    "leadership-1366x768": {
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "cards": 19,
+      "boardCards": 11,
+      "execCards": 8,
+      "title": "Leadership & Governance | OCG"
+    },
+    "leadership-1024x768": {
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "cards": 19,
+      "boardCards": 11,
+      "execCards": 8,
+      "title": "Leadership & Governance | OCG"
+    },
+    "leadership-768x1024": {
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "cards": 19,
+      "boardCards": 11,
+      "execCards": 8,
+      "title": "Leadership & Governance | OCG"
+    },
+    "leadership-390x844": {
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "cards": 19,
+      "boardCards": 11,
+      "execCards": 8,
+      "title": "Leadership & Governance | OCG"
+    },
+    "leadership-375x812": {
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "cards": 19,
+      "boardCards": 11,
+      "execCards": 8,
+      "title": "Leadership & Governance | OCG"
+    }
+  },
+  "notes": [],
+  "interaction": {
+    "modalOpen": true,
+    "modalClosed": true
+  },
+  "reducedMotion": true
+}

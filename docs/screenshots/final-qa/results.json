@@ -1,0 +1,228 @@
+{
+  "pages": {
+    "about-1440x900": {
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-photo_2025-12-17_14-55-02-1024x768.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-waliso-.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "h1": 1,
+      "navLinks": 13,
+      "errors": [],
+      "failed": [],
+      "title": "About OCG | OCG",
+      "sticky": {
+        "top": 78,
+        "pos": "sticky"
+      }
+    },
+    "about-1366x768": {
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-photo_2025-12-17_14-55-02-1024x768.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-waliso-.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "h1": 1,
+      "navLinks": 13,
+      "errors": [],
+      "failed": [],
+      "title": "About OCG | OCG",
+      "sticky": {
+        "top": 78,
+        "pos": "sticky"
+      }
+    },
+    "about-1024x768": {
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-photo_2025-12-17_14-55-02-1024x768.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-waliso-.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "h1": 1,
+      "navLinks": 13,
+      "errors": [],
+      "failed": [],
+      "title": "About OCG | OCG",
+      "sticky": {
+        "top": 78,
+        "pos": "sticky"
+      }
+    },
+    "about-768x1024": {
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-photo_2025-12-17_14-55-02-1024x768.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-waliso-.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "h1": 1,
+      "navLinks": 13,
+      "errors": [],
+      "failed": [],
+      "title": "About OCG | OCG"
+    },
+    "about-390x844": {
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-photo_2025-12-17_14-55-02-1024x768.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-waliso-.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "h1": 1,
+      "navLinks": 13,
+      "errors": [],
+      "failed": [],
+      "title": "About OCG | OCG"
+    },
+    "about-375x812": {
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-photo_2025-12-17_14-55-02-1024x768.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-waliso-.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "h1": 1,
+      "navLinks": 13,
+      "errors": [],
+      "failed": [],
+      "title": "About OCG | OCG"
+    },
+    "regression-index-php": {
+      "status": 200,
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/osf-logo.png",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png",
+        "http://127.0.0.1:8010/assets/img/occ-logo-source.png",
+        "http://127.0.0.1:8010/assets/img/OBM_logo-removebg-preview-300x212.webp",
+        "http://127.0.0.1:8010/assets/img/walabu-logo-source.png",
+        "http://127.0.0.1:8010/assets/img/eco_logo-removebg-preview.webp",
+        "http://127.0.0.1:8010/assets/img/Ija%20Logo.png",
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "errors": [],
+      "failed": [],
+      "title": "Home | OCG"
+    },
+    "regression-subsidiaries-php": {
+      "status": 200,
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8010/assets/img/Ija%20Logo.png",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-walmal-1024x576.webp",
+        "http://127.0.0.1:8010/assets/img/OBM_logo-removebg-preview-300x212.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-6.1-8.webp",
+        "http://127.0.0.1:8010/assets/img/walabu-logo-source.png",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/legacy/12-Walabu-Kegna.jpg",
+        "http://127.0.0.1:8010/assets/img/eco_logo-removebg-preview.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/12-gololicha-2-1024x682.webp",
+        "http://127.0.0.1:8010/assets/img/Ija%20Logo.png",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/legacy/09-wanchi-destination-1024x575.webp",
+        "http://127.0.0.1:8010/assets/img/ocg-logo.png"
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed": [],
+      "title": "Subsidiaries | OCG"
+    },
+    "regression-projects-php": {
+      "status": 200,
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp"
+      ],
+      "errors": [],
+      "failed": [
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp :: net::ERR_BLOCKED_BY_ORB"
+      ],
+      "title": "Projects | OCG"
+    },
+    "regression-project-detail-php-slug-addis-ring-road-upgrade": {
+      "status": 200,
+      "overflow": false,
+      "brokenImgs": [
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp"
+      ],
+      "errors": [],
+      "failed": [
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp :: net::ERR_BLOCKED_BY_ORB",
+        "http://127.0.0.1:8099/assets/img/hero/01/hero-01-1024x640.webp :: net::ERR_BLOCKED_BY_ORB"
+      ],
+      "title": "Addis Ring Road Upgrade | OCG"
+    },
+    "regression-contact-php": {
+      "status": 200,
+      "overflow": false,
+      "brokenImgs": [],
+      "errors": [],
+      "failed": [],
+      "title": "Contact OCG | OCG"
+    }
+  },
+  "console": [],
+  "failed": [],
+  "overflow": [],
+  "mobileNav": {
+    "toggleExists": false,
+    "opened": false
+  },
+  "reducedMotion": {
+    "matches": true
+  },
+  "keyboardFocus": {
+    "tag": "A",
+    "text": "Leadership & Governance",
+    "outline": "solid"
+  }
+}

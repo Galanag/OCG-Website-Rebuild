@@ -1,4 +1,4 @@
-import argon2, { argon2id, type HashOptions } from "argon2";
+import argon2, { Algorithm } from "@node-rs/argon2";
 import type { Request } from "express";
 import { prisma } from "../prisma/client.js";
 import { env } from "../config/env.js";
@@ -27,11 +27,11 @@ export interface AuthRequest extends Request {
   };
 }
 
-const argonOptions: HashOptions = {
-  type: argon2id,
+const argonOptions = {
   memoryCost: 19_456,
   timeCost: 2,
   parallelism: 1,
+  algorithm: Algorithm.Argon2id,
 };
 
 export async function hashPassword(password: string): Promise<string> {
@@ -154,6 +154,15 @@ export async function sessionUser(token: string | undefined): Promise<{ user: Us
       expiresAt: session.expiresAt,
     },
   };
+}
+
+export async function rotateCsrfToken(sessionId: string): Promise<string> {
+  const csrfToken = randomToken();
+  await prisma.session.update({
+    where: { id: sessionId },
+    data: { csrfTokenHash: hashToken(csrfToken) },
+  });
+  return csrfToken;
 }
 
 export async function revokeSession(sessionId: string, userId: string, request: Request): Promise<void> {

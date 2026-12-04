@@ -15,9 +15,14 @@ $bodyClass = $bodyClass ?? '';
   <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
   <meta property="og:title" content="<?= e($pageTitle) ?> | <?= e(SITE_SHORT_NAME) ?>">
   <meta property="og:description" content="<?= e($pageDescription) ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($pageTitle) ?> | <?= e(SITE_SHORT_NAME) ?>">
+  <meta name="twitter:description" content="<?= e($pageDescription) ?>">
+  <?php $canonical = $canonicalUrl ?? (function_exists('base_url') ? rtrim(base_url(), '/') . '/' . ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: current_file(), '/') : ''); if ($canonical): ?><link rel="canonical" href="<?= e($canonical) ?>"><?php endif; ?>
   <meta name="robots" content="index,follow">
   <title><?= e($pageTitle) ?> | <?= e(SITE_SHORT_NAME) ?></title>
-  <link rel="icon" href="assets/img/ocg-logo.svg" type="image/svg+xml">
+  <link rel="icon" href="<?= e(base_url()) ?>/assets/img/ocg-logo.png" type="image/png">
+
   <link rel="preconnect" href="https://ocg.gov.et" crossorigin>
   <link rel="preconnect" href="https://ocg.ijadevelopers.com" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
@@ -33,32 +38,43 @@ $bodyClass = $bodyClass ?? '';
 </div>
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="index.php" aria-label="OCG home"><img src="assets/img/ocg-logo.svg" alt="Oro-Construction Group" width="255" height="62"></a>
+    <a class="brand" href="index.php" aria-label="OCG home"><img src="<?= e(base_url()) ?>/assets/img/ocg-logo.png" alt="Oro-Construction Group" width="200" height="67" decoding="async"></a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span><b class="sr-only">Toggle navigation</b></button>
     <nav class="primary-nav" id="primary-navigation" data-navigation aria-label="Primary navigation">
       <a class="nav-link <?= nav_is_active(['index.php']) ? 'active' : '' ?>" href="index.php">Home</a>
       <div class="nav-dropdown" data-dropdown>
-        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['about.php','vision-mission.php','subsidiaries.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" data-dropdown-toggle>About Us <span class="chevron">⌄</span></button>
-        <div class="dropdown-panel">
-          <a href="about.php#company-overview">Who We Are &amp; Leadership</a>
-          <a href="about.php#vision-mission">Vision &amp; Mission</a>
-          <a href="about.php#subsidiaries">Our Subsidiaries</a>
-          <a href="financial-performance.php">Financial Performance</a>
+        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['about.php','vision-mission.php','subsidiaries.php','financial-performance.php','leadership.php','strategy.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="about-ocg-dropdown" data-dropdown-toggle>About OCG <span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="dropdown-panel" id="about-ocg-dropdown" role="menu">
+          <a role="menuitem" href="about.php#overview">Overview</a>
+          <a role="menuitem" href="about.php#group-profile">Group Profile</a>
+          <a role="menuitem" href="about.php#subsidiaries">Our Subsidiaries</a>
+          <a role="menuitem" href="about.php#leadership">Leadership</a>
+          <!-- <a role="menuitem" href="about.php#strategy">Strategy</a> -->
+          <a role="menuitem" href="about.php#capabilities">Capabilities</a>
+          <!-- <a role="menuitem" href="about.php#commitment">Contact</a> -->
         </div>
       </div>
-      <a class="nav-link <?= nav_is_active(['services-projects.php','services.php','projects.php','why-choose-us.php']) ? 'active' : '' ?>" href="services-projects.php">Services &amp; Projects</a>
+      <a class="nav-link <?= nav_is_active(['services.php','services-projects.php','why-choose-us.php']) ? 'active' : '' ?>" href="services.php">Services</a>
       <a class="nav-link <?= nav_is_active(['projects.php','project-detail.php']) ? 'active' : '' ?>" href="projects.php">Projects</a>
       <div class="nav-dropdown" data-dropdown>
-        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['gallery.php','photo.php','video.php','events.php','event-detail.php','documents.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" data-dropdown-toggle>Gallery <span class="chevron">⌄</span></button>
-        <div class="dropdown-panel">
-          <a href="photo.php#photos">Photo Gallery</a>
-          <a href="photo.php#videos">Videos</a>
-          <a href="events.php">Events</a>
-          <a href="photo.php#documents">Documents</a>
+        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['news.php','news-detail.php','announcements.php','announcement-detail.php','events.php','event-detail.php','photo.php','gallery.php','video.php','documents.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="news-media-dropdown" data-dropdown-toggle>News & Media <span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="dropdown-panel" id="news-media-dropdown" role="menu">
+          <a role="menuitem" href="news.php">News</a>
+          <a role="menuitem" href="announcements.php">Announcements</a>
+          <a role="menuitem" href="events.php">Events</a>
+          <a role="menuitem" href="photo.php">Gallery</a>
+          <a role="menuitem" href="video.php">Videos</a>
+          <a role="menuitem" href="documents.php">Documents</a>
         </div>
       </div>
-      <a class="nav-link <?= nav_is_active(['news.php','article.php','news-detail.php']) ? 'active' : '' ?>" href="news.php">News &amp; Updates</a>
-      <a class="nav-link <?= nav_is_active(['announcements.php','announcement-detail.php','vacancies.php','tenders.php']) ? 'active' : '' ?>" href="announcements.php">Announcements</a>
+      <div class="nav-dropdown" data-dropdown>
+        <button class="nav-link nav-dropdown-trigger <?= nav_is_active(['tenders.php','vacancies.php','partner.php']) ? 'active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="opportunities-dropdown" data-dropdown-toggle>Opportunities <span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="dropdown-panel" id="opportunities-dropdown" role="menu">
+          <a role="menuitem" href="tenders.php">Tenders</a>
+          <a role="menuitem" href="vacancies.php">Vacancies</a>
+          <a role="menuitem" href="partner.php">Partnerships</a>
+        </div>
+      </div>
       <a class="nav-link <?= nav_is_active(['contact.php']) ? 'active' : '' ?>" href="contact.php">Contact</a>
       <a class="nav-cta" href="partner.php">Partner with us <span aria-hidden="true">↗</span></a>
     </nav>

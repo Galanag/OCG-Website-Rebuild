@@ -33,7 +33,7 @@ async function audit(request: Request, action: string, entityType: string, entit
 }
 
 export async function listProjects(request: Request, response: Response): Promise<void> {
-  const admin = request.baseUrl.includes("/admin") || q(request, "scope") === "admin";
+  const admin = request.baseUrl.includes("/admin");
   const result = await projects.listProjects({
     ...pagination(request), q: q(request, "q"), status: q(request, "status"),
     category: q(request, "category"), featured: q(request, "featured"),

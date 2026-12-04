@@ -5,7 +5,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
 }
 
 enum UserStatus {
@@ -62,15 +62,15 @@ enum MediaVisibility {
 }
 
 model User {
-  id                 String    @id @default(uuid()) @db.Uuid
+  id                 String    @id @default(uuid()) @db.Char(36)
   name               String    @db.VarChar(160)
   email              String    @unique @db.VarChar(190)
   passwordHash       String    @db.VarChar(255)
   status             UserStatus @default(ACTIVE)
   mustChangePassword Boolean   @default(false)
   lastLoginAt        DateTime?
-  createdById        String?   @db.Uuid
-  updatedById        String?   @db.Uuid
+  createdById        String?   @db.Char(36)
+  updatedById        String?   @db.Char(36)
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
   deletedAt          DateTime?
@@ -105,7 +105,7 @@ model User {
 }
 
 model Role {
-  id          String     @id @default(uuid()) @db.Uuid
+  id          String     @id @default(uuid()) @db.Char(36)
   name        String     @unique @db.VarChar(60)
   description String     @db.VarChar(500)
   permissions Json
@@ -115,9 +115,9 @@ model Role {
 }
 
 model UserRole {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    String   @db.Uuid
-  roleId    String   @db.Uuid
+  id        String   @id @default(uuid()) @db.Char(36)
+  userId    String   @db.Char(36)
+  roleId    String   @db.Char(36)
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
@@ -127,8 +127,8 @@ model UserRole {
 }
 
 model Session {
-  id             String    @id @default(uuid()) @db.Uuid
-  userId         String    @db.Uuid
+  id             String    @id @default(uuid()) @db.Char(36)
+  userId         String    @db.Char(36)
   tokenHash      String    @unique @db.VarChar(64)
   csrfTokenHash  String    @db.VarChar(64)
   userAgent      String    @db.VarChar(500)
@@ -144,8 +144,8 @@ model Session {
 }
 
 model PasswordResetToken {
-  id        String    @id @default(uuid()) @db.Uuid
-  userId    String    @db.Uuid
+  id        String    @id @default(uuid()) @db.Char(36)
+  userId    String    @db.Char(36)
   tokenHash String    @unique @db.VarChar(64)
   expiresAt DateTime
   usedAt    DateTime?
@@ -156,7 +156,7 @@ model PasswordResetToken {
 }
 
 model Project {
-  id                     String        @id @default(uuid()) @db.Uuid
+  id                     String        @id @default(uuid()) @db.Char(36)
   reference              String        @unique @db.VarChar(80)
   title                  String        @db.VarChar(200)
   slug                   String        @unique @db.VarChar(220)
@@ -182,14 +182,14 @@ model Project {
   progress               Int           @default(0)
   financialProgress      Float?
   projectManager         String?       @db.VarChar(160)
-  coverImageId           String?       @db.Uuid
+  coverImageId           String?       @db.Char(36)
   attachments          ProjectAttachment[]
   status                 ProjectStatus @default(PROPOSED)
   featured               Boolean       @default(false)
   published              Boolean       @default(false)
   publishedAt            DateTime?
-  createdById            String?       @db.Uuid
-  updatedById            String?       @db.Uuid
+  createdById            String?       @db.Char(36)
+  updatedById            String?       @db.Char(36)
   createdAt              DateTime      @default(now())
   updatedAt              DateTime      @updatedAt
   deletedAt              DateTime?
@@ -209,9 +209,9 @@ model Project {
 }
 
 model ProjectAttachment {
-  id           String     @id @default(uuid()) @db.Uuid
-  projectId    String     @db.Uuid
-  mediaAssetId String     @db.Uuid
+  id           String     @id @default(uuid()) @db.Char(36)
+  projectId    String     @db.Char(36)
+  mediaAssetId String     @db.Char(36)
   caption      String?    @db.VarChar(500)
   sortOrder    Int        @default(0)
   createdAt    DateTime   @default(now())
@@ -224,9 +224,9 @@ model ProjectAttachment {
 }
 
 model ProjectImage {
-  id           String     @id @default(uuid()) @db.Uuid
-  projectId    String     @db.Uuid
-  mediaAssetId String     @db.Uuid
+  id           String     @id @default(uuid()) @db.Char(36)
+  projectId    String     @db.Char(36)
+  mediaAssetId String     @db.Char(36)
   caption      String?    @db.VarChar(500)
   altText      String?    @db.VarChar(300)
   sortOrder    Int        @default(0)
@@ -241,11 +241,11 @@ model ProjectImage {
 }
 
 model ProjectStatusHistory {
-  id             String        @id @default(uuid()) @db.Uuid
-  projectId      String        @db.Uuid
+  id             String        @id @default(uuid()) @db.Char(36)
+  projectId      String        @db.Char(36)
   previousStatus ProjectStatus?
   newStatus      ProjectStatus
-  changedById    String?       @db.Uuid
+  changedById    String?       @db.Char(36)
   note           String?       @db.VarChar(500)
   changedAt      DateTime      @default(now())
   project        Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
@@ -256,7 +256,7 @@ model ProjectStatusHistory {
 }
 
 model Announcement {
-  id                       String               @id @default(uuid()) @db.Uuid
+  id                       String               @id @default(uuid()) @db.Char(36)
   title                    String               @db.VarChar(220)
   slug                     String               @unique @db.VarChar(240)
   category                 AnnouncementCategory
@@ -293,8 +293,8 @@ model Announcement {
   submissionLocation       String?              @db.VarChar(300)
   openingDate              DateTime?
   contactPerson            String?              @db.VarChar(160)
-  createdById              String?              @db.Uuid
-  updatedById              String?              @db.Uuid
+  createdById              String?              @db.Char(36)
+  updatedById              String?              @db.Char(36)
   createdAt                DateTime             @default(now())
   updatedAt                DateTime             @updatedAt
   deletedAt                DateTime?
@@ -312,9 +312,9 @@ model Announcement {
 }
 
 model AnnouncementAttachment {
-  id             String      @id @default(uuid()) @db.Uuid
-  announcementId String      @db.Uuid
-  mediaAssetId   String      @db.Uuid
+  id             String      @id @default(uuid()) @db.Char(36)
+  announcementId String      @db.Char(36)
+  mediaAssetId   String      @db.Char(36)
   caption        String?     @db.VarChar(500)
   sortOrder      Int         @default(0)
   createdAt      DateTime    @default(now())
@@ -327,15 +327,15 @@ model AnnouncementAttachment {
 }
 
 model NewsArticle {
-  id              String    @id @default(uuid()) @db.Uuid
+  id              String    @id @default(uuid()) @db.Char(36)
   title           String    @db.VarChar(220)
   slug            String    @unique @db.VarChar(240)
   summary         String    @db.VarChar(700)
   content         String    @db.Text
   category        String    @db.VarChar(120)
   tags            Json
-  featuredImageId String?   @db.Uuid
-  socialImageId   String?   @db.Uuid
+  featuredImageId String?   @db.Char(36)
+  socialImageId   String?   @db.Char(36)
   seoTitle        String?   @db.VarChar(220)
   seoDescription  String?   @db.VarChar(350)
   authorName      String?   @db.VarChar(160)
@@ -343,8 +343,8 @@ model NewsArticle {
   publishedAt     DateTime?
   scheduledFor    DateTime?
   featured        Boolean   @default(false)
-  createdById     String?   @db.Uuid
-  updatedById     String?   @db.Uuid
+  createdById     String?   @db.Char(36)
+  updatedById     String?   @db.Char(36)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   deletedAt       DateTime?
@@ -365,9 +365,9 @@ model NewsArticle {
 }
 
 model NewsImage {
-  id            String      @id @default(uuid()) @db.Uuid
-  newsArticleId String      @db.Uuid
-  mediaAssetId  String      @db.Uuid
+  id            String      @id @default(uuid()) @db.Char(36)
+  newsArticleId String      @db.Char(36)
+  mediaAssetId  String      @db.Char(36)
   caption       String?     @db.VarChar(500)
   altText       String?     @db.VarChar(300)
   sortOrder     Int         @default(0)
@@ -382,12 +382,12 @@ model NewsImage {
 }
 
 model Event {
-  id               String      @id @default(uuid()) @db.Uuid
+  id               String      @id @default(uuid()) @db.Char(36)
   title            String      @db.VarChar(220)
   slug             String      @unique @db.VarChar(240)
   description      String      @db.Text
   category         String      @db.VarChar(120)
-  eventImageId     String?     @db.Uuid
+  eventImageId     String?     @db.Char(36)
   startsAt         DateTime?
   endsAt           DateTime?
   location         String?     @db.VarChar(300)
@@ -399,8 +399,8 @@ model Event {
   published        Boolean     @default(false)
   publishedAt      DateTime?
   featured         Boolean     @default(false)
-  createdById      String?     @db.Uuid
-  updatedById      String?     @db.Uuid
+  createdById      String?     @db.Char(36)
+  updatedById      String?     @db.Char(36)
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
   deletedAt        DateTime?
@@ -417,7 +417,7 @@ model Event {
 }
 
 model MediaAsset {
-  id           String          @id @default(uuid()) @db.Uuid
+  id           String          @id @default(uuid()) @db.Char(36)
   originalName String          @db.VarChar(255)
   storedName   String          @db.VarChar(255)
   filePath     String          @db.VarChar(500)
@@ -428,7 +428,7 @@ model MediaAsset {
   visibility   MediaVisibility @default(PUBLIC)
   altText      String?         @db.VarChar(300)
   description  String?         @db.VarChar(1000)
-  createdById  String?         @db.Uuid
+  createdById  String?         @db.Char(36)
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
   deletedAt    DateTime?
@@ -451,7 +451,7 @@ model MediaAsset {
 }
 
 model ContactSubmission {
-  id            String           @id @default(uuid()) @db.Uuid
+  id            String           @id @default(uuid()) @db.Char(36)
   firstName     String           @db.VarChar(80)
   lastName      String           @db.VarChar(80)
   email         String           @db.VarChar(190)
@@ -461,7 +461,7 @@ model ContactSubmission {
   status        SubmissionStatus @default(NEW)
   ipAddress     String?          @db.VarChar(45)
   userAgent     String?          @db.VarChar(500)
-  reviewedById  String?          @db.Uuid
+  reviewedById  String?          @db.Char(36)
   reviewedAt    DateTime?
   createdAt     DateTime         @default(now())
   updatedAt     DateTime         @updatedAt
@@ -474,7 +474,7 @@ model ContactSubmission {
 }
 
 model SurveySubmission {
-  id        String           @id @default(uuid()) @db.Uuid
+  id        String           @id @default(uuid()) @db.Char(36)
   name      String?          @db.VarChar(100)
   email     String?          @db.VarChar(190)
   area      String           @db.VarChar(100)
@@ -491,7 +491,7 @@ model SurveySubmission {
 }
 
 model PartnershipSubmission {
-  id                 String           @id @default(uuid()) @db.Uuid
+  id                 String           @id @default(uuid()) @db.Char(36)
   firstName          String           @db.VarChar(80)
   lastName           String           @db.VarChar(80)
   organization       String           @db.VarChar(180)
@@ -501,11 +501,11 @@ model PartnershipSubmission {
   partnerType        String           @db.VarChar(120)
   organizationWebsite String?         @db.VarChar(500)
   notes              String           @db.Text
-  attachmentId       String?          @db.Uuid
+  attachmentId       String?          @db.Char(36)
   status             SubmissionStatus @default(NEW)
   ipAddress          String?          @db.VarChar(45)
   userAgent          String?          @db.VarChar(500)
-  reviewedById       String?          @db.Uuid
+  reviewedById       String?          @db.Char(36)
   reviewedAt         DateTime?
   createdAt          DateTime         @default(now())
   updatedAt          DateTime         @updatedAt
@@ -520,8 +520,8 @@ model PartnershipSubmission {
 }
 
 model AuditLog {
-  id         String   @id @default(uuid()) @db.Uuid
-  userId     String?  @db.Uuid
+  id         String   @id @default(uuid()) @db.Char(36)
+  userId     String?  @db.Char(36)
   userEmail  String?  @db.VarChar(190)
   action     String   @db.VarChar(120)
   entityType String   @db.VarChar(80)
@@ -539,17 +539,17 @@ model AuditLog {
 }
 
 model PageSection {
-  id          String   @id @default(uuid()) @db.Uuid
+  id          String   @id @default(uuid()) @db.Char(36)
   pageKey     String   @db.VarChar(80)
   sectionKey  String   @db.VarChar(100)
   title       String   @db.VarChar(220)
   content     String   @db.Text
   metadata    Json
-  imageId     String?  @db.Uuid
+  imageId     String?  @db.Char(36)
   sortOrder   Int      @default(0)
   published   Boolean  @default(true)
-  createdById String?  @db.Uuid
-  updatedById String?  @db.Uuid
+  createdById String?  @db.Char(36)
+  updatedById String?  @db.Char(36)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   deletedAt   DateTime?
@@ -565,7 +565,7 @@ model PageSection {
 model SiteSetting {
   key         String   @id @db.VarChar(100)
   value       Json
-  updatedById String?  @db.Uuid
+  updatedById String?  @db.Char(36)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   updatedBy   User?    @relation("SettingUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)

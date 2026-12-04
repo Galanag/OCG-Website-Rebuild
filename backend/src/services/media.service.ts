@@ -29,25 +29,9 @@ function extensionFor(mime: string, originalName: string): string {
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
     "application/vnd.ms-excel": "xls",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-    "application/zip": fromName || "zip",
+    "application/zip": "zip",
   };
-  return (byMime[mime] || fromName || "bin").replace(/[^a-z0-9]/g, "").slice(0, 12) || "bin";
-}
-
-type StoredRef = { provider: "local" | "supabase"; bucket?: string; objectKey: string; url: string };
-
-function parseStoredRef(filePath: string): StoredRef {
-  if (filePath.startsWith("supabase://")) {
-    const rest = filePath.slice("supabase://".length);
-    const [bucket, ...parts] = rest.split("/");
-    return { provider: "supabase", bucket, objectKey: parts.join("/"), url: "" };
-  }
-  return { provider: "local", objectKey: filePath, url: "" };
-}
-
-function encodeStoredRef(ref: StoredRef): string {
-  if (ref.provider === "supabase") return `supabase://${ref.bucket}/${ref.objectKey}`;
-  return ref.objectKey;
+  return (byMime[mime] || "bin").replace(/[^a-z0-9]/g, "").slice(0, 12) || "bin";
 }
 
 export async function uploadMedia(
@@ -82,7 +66,7 @@ export async function uploadMedia(
       data: {
         originalName: path.basename(file.originalname).slice(0, 255),
         storedName,
-        filePath: encodeStoredRef(stored),
+        filePath: stored.objectKey,
         mimeType: detected.mime,
         extension,
         size: file.buffer.length,
@@ -113,9 +97,9 @@ export async function listMedia(params: {
   if (params.kind) where.kind = params.kind as "IMAGE" | "DOCUMENT";
   if (params.q) {
     where.OR = [
-      { originalName: { contains: params.q, mode: "insensitive" } },
-      { description: { contains: params.q, mode: "insensitive" } },
-      { altText: { contains: params.q, mode: "insensitive" } },
+      { originalName: { contains: params.q } },
+      { description: { contains: params.q } },
+      { altText: { contains: params.q } },
     ];
   }
   const [items, total] = await prisma.$transaction([
@@ -156,17 +140,10 @@ export async function getMediaForFile(id: string, admin = false) {
 }
 
 export async function resolveMediaDelivery(asset: { id: string; filePath: string; visibility: MediaVisibility; mimeType: string; originalName: string }) {
-  const ref = parseStoredRef(asset.filePath);
   const storage = getStorage();
-  if (ref.provider === "local") {
-    const local = storage.localPath(ref);
-    if (!local) throw new ApiError(400, "Invalid media path.", undefined, "INVALID_MEDIA_PATH");
-    return { type: "file" as const, path: local };
-  }
-  if (asset.visibility === "PUBLIC") {
-    return { type: "redirect" as const, url: await storage.publicUrl(ref) };
-  }
-  return { type: "redirect" as const, url: await storage.signedUrl(ref, env.SUPABASE_SIGNED_URL_TTL_SECONDS) };
+  const absolute = storage.localPath({ provider: "local", objectKey: asset.filePath, url: "" });
+  if (!absolute) throw new ApiError(400, "Invalid media path.", undefined, "INVALID_MEDIA_PATH");
+  return { type: "file" as const, path: absolute };
 }
 
 export async function updateMedia(id: string, data: z.infer<typeof mediaUpdateSchema>, _userId: string) {
@@ -194,15 +171,13 @@ export async function deleteMedia(id: string): Promise<{ id: string }> {
   if (projectCovers + projectImages + newsFeatured + newsSocial + events + attachments + partnerships > 0) {
     throw new ApiError(409, "This media item is still used by content. Remove those references before deleting it.", undefined, "MEDIA_IN_USE");
   }
-  await getStorage().delete(parseStoredRef(asset.filePath)).catch((error) => console.warn("Media storage cleanup failed", error));
+  await getStorage().delete({ provider: "local", objectKey: asset.filePath, url: "" }).catch((error) => console.warn("Media storage cleanup failed", error));
   await prisma.mediaAsset.delete({ where: { id } });
   return { id };
 }
 
 export function resolveMediaPath(asset: { filePath: string }): string {
-  const ref = parseStoredRef(asset.filePath);
-  if (ref.provider !== "local") throw new ApiError(400, "Media is not stored locally.", undefined, "INVALID_MEDIA_PATH");
-  const absolute = path.resolve(storageRoot(), ref.objectKey);
+  const absolute = path.resolve(storageRoot(), asset.filePath);
   const uploadsRoot = path.join(storageRoot(), "uploads") + path.sep;
   if (!absolute.startsWith(uploadsRoot)) {
     throw new ApiError(400, "Invalid media path.", undefined, "INVALID_MEDIA_PATH");

@@ -11,7 +11,8 @@ $meta = $data['meta'] ?? ['page'=>1,'pages'=>1];
 ?>
 <main id="main-content">
 <section class="section"><div class="container">
-  <div class="section-heading"><div><span class="eyebrow">Latest updates</span><h2>Published news</h2><p>News and project stories managed through the OCG CMS.</p></div></div>
+  <div class="section-heading"><div><span class="eyebrow">Latest updates</span><h2>News &amp; corporate updates</h2><p>Official OCG news, project milestones, and corporate communications are published here. This page shows only published CMS records; no sample news is fabricated.</p></div></div>
+  <div class="cards-grid" style="margin-bottom:24px"><article class="service-card"><div class="service-body"><h3>Project milestones</h3><p>Updates on construction, infrastructure, and development progress when officially published.</p></div></article><article class="service-card"><div class="service-body"><h3>Corporate announcements</h3><p>Institutional news, partnerships, and group-level communications from OCG.</p></div></article><article class="service-card"><div class="service-body"><h3>Community impact</h3><p>Stories related to social, environmental, and regional development impact where verified and approved.</p></div></article></div>
   <form class="filter-bar" method="get" action="news.php">
     <label class="sr-only" for="news-search">Search news</label><input id="news-search" name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="Search news">
     <label class="sr-only" for="news-category">News category</label><input id="news-category" name="category" value="<?= e($_GET['category'] ?? '') ?>" placeholder="Category">
@@ -19,10 +20,8 @@ $meta = $data['meta'] ?? ['page'=>1,'pages'=>1];
   </form>
   <?php if ($items): ?><div class="news-grid"><?php foreach ($items as $item) { echo ocg_news_card($item); } ?></div>
   <?php elseif (!$data): ?>
-    <div class="news-grid"><?php foreach ($updates as $article): ?>
-      <article class="article-card"><?php if (!empty($article['image'])): ?><img src="<?= e(image_url($article['image'])) ?>" alt="OCG project update" loading="lazy"><?php endif; ?><span>Project update</span><h3><?= e($article['title']) ?></h3><p><?= e(ocg_excerpt($article['content'], 145)) ?></p><a class="text-link" href="article.php?slug=<?= e($article['slug']) ?>">Read more <span aria-hidden="true">→</span></a></article>
-    <?php endforeach; ?></div><p class="notice-legal">The live CMS is temporarily unavailable; the original public news items are shown above.</p>
-  <?php else: ?><div class="empty-state"><h2>No news matches these filters</h2><p>Try a different search term or category.</p></div><?php endif; ?>
+    <div class="empty-state"><h2>No news articles published yet</h2><p>Published news and project milestones will appear here when available. No sample news items are displayed.</p></div>
+  <?php else: ?><div class="news-grid"><?php foreach ($items as $item) { echo ocg_news_card($item); } ?></div><?php endif; ?>
   <?= ocg_pagination((int)$meta['page'], (int)$meta['pages'], 'news.php') ?>
 </div></section>
 </main>
